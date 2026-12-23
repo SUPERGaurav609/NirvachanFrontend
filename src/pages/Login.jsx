@@ -22,18 +22,7 @@ export default function Login() {
     }
   };
 
-  const fillDemo = (type) => {
-    if (type === 'admin') {
-      setRoleTab('admin');
-      setEmail('admin@nirvachan.com');
-      setPassword('admin123');
-    } else {
-      setRoleTab('panchayat');
-      setEmail('panchayat@nirvachan.com');
-      setPassword('user123');
-    }
-    setError('');
-  };
+
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-orange-50 via-sky-50 to-emerald-50 flex items-center justify-center p-4">
@@ -129,26 +118,6 @@ export default function Login() {
               {loading ? 'Signing in...' : `Sign in as ${roleTab === 'admin' ? 'Admin' : 'Panchayat Employee'}`}
             </button>
           </form>
-
-          <div className="mt-6 pt-4 border-t border-slate-200">
-            <p className="text-xs text-slate-500 text-center mb-2">Quick Demo Credentials</p>
-            <div className="flex gap-2">
-              <button
-                type="button"
-                onClick={() => fillDemo('admin')}
-                className="flex-1 py-1.5 px-2 text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-md font-medium cursor-pointer"
-              >
-                Fill Admin
-              </button>
-              <button
-                type="button"
-                onClick={() => fillDemo('panchayat')}
-                className="flex-1 py-1.5 px-2 text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-md font-medium cursor-pointer"
-              >
-                Fill Panchayat
-              </button>
-            </div>
-          </div>
         </div>
       </div>
     </div>

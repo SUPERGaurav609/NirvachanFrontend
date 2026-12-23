@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import api from '../../api/axios';
 import { MapPin, Building2, Home, Users, Database, UserPlus, UserMinus, Clock } from 'lucide-react';
+import Loader from '../../components/Loader';
 
 export default function AdminDashboard() {
   const [data, setData] = useState(null);
@@ -13,7 +14,7 @@ export default function AdminDashboard() {
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading) return <div className="text-slate-500 text-sm">Loading dashboard...</div>;
+  if (loading) return <Loader text="Loading dashboard..." />;
 
   const stats = data?.stats || {};
   const cards = [

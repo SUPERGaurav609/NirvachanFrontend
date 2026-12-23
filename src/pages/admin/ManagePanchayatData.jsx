@@ -2,11 +2,13 @@ import { useEffect, useState } from 'react';
 import api from '../../api/axios';
 import { Check, X, Trash2, Search } from 'lucide-react';
 import Pagination from '../../components/Pagination';
+import Loader from '../../components/Loader';
 
 export default function ManagePanchayatData() {
   const [records, setRecords] = useState([]);
   const [employees, setEmployees] = useState([]);
   const [panchayats, setPanchayats] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
   const pageSize = 10;
   const [filters, setFilters] = useState({
@@ -18,18 +20,23 @@ export default function ManagePanchayatData() {
   });
 
   const load = async () => {
-    const params = new URLSearchParams();
-    Object.entries(filters).forEach(([k, v]) => {
-      if (v) params.append(k, v);
-    });
-    const [dRes, eRes, pRes] = await Promise.all([
-      api.get(`/admin/nirvachan-data?${params.toString()}`),
-      api.get('/admin/employees'),
-      api.get('/admin/panchayats'),
-    ]);
-    setRecords(dRes.data);
-    setEmployees(eRes.data);
-    setPanchayats(pRes.data);
+    setLoading(true);
+    try {
+      const params = new URLSearchParams();
+      Object.entries(filters).forEach(([k, v]) => {
+        if (v) params.append(k, v);
+      });
+      const [dRes, eRes, pRes] = await Promise.all([
+        api.get(`/admin/nirvachan-data?${params.toString()}`),
+        api.get('/admin/employees'),
+        api.get('/admin/panchayats'),
+      ]);
+      setRecords(dRes.data);
+      setEmployees(eRes.data);
+      setPanchayats(pRes.data);
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
@@ -122,7 +129,11 @@ export default function ManagePanchayatData() {
 
       {/* Table */}
       <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-x-auto">
-        <table className="w-full text-sm text-left">
+        {loading ? (
+          <Loader text="Loading Nirvachan data..." />
+        ) : (
+          <>
+            <table className="w-full text-sm text-left">
           <thead className="bg-slate-50 text-slate-600 text-xs uppercase">
             <tr>
               <th className="px-4 py-3">Voter Details</th>
@@ -209,6 +220,8 @@ export default function ManagePanchayatData() {
           </tbody>
         </table>
         <Pagination currentPage={page} totalItems={records.length} pageSize={pageSize} onPageChange={setPage} />
+          </>
+        )}
       </div>
     </div>
   );

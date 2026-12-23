@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import api from '../../api/axios';
 import { UserPlus, Pencil, Trash2 } from 'lucide-react';
 import Pagination from '../../components/Pagination';
+import Loader from '../../components/Loader';
 
 export default function ManageEmployees() {
   const [employees, setEmployees] = useState([]);
@@ -19,18 +20,24 @@ export default function ManageEmployees() {
   });
   const [editingId, setEditingId] = useState(null);
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
   const pageSize = 10;
 
   const load = async () => {
-    const [eRes, dRes, pRes] = await Promise.all([
-      api.get('/admin/employees'),
-      api.get('/admin/districts'),
-      api.get('/admin/panchayats'),
-    ]);
-    setEmployees(eRes.data);
-    setDistricts(dRes.data);
-    setPanchayats(pRes.data);
+    setLoading(true);
+    try {
+      const [eRes, dRes, pRes] = await Promise.all([
+        api.get('/admin/employees'),
+        api.get('/admin/districts'),
+        api.get('/admin/panchayats'),
+      ]);
+      setEmployees(eRes.data);
+      setDistricts(dRes.data);
+      setPanchayats(pRes.data);
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
@@ -205,7 +212,11 @@ export default function ManageEmployees() {
       </form>
 
       <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-x-auto">
-        <table className="w-full text-sm text-left">
+        {loading ? (
+          <Loader text="Loading employees..." />
+        ) : (
+          <>
+            <table className="w-full text-sm text-left">
           <thead className="bg-slate-50 text-slate-600 text-xs uppercase">
             <tr>
               <th className="px-4 py-3">Employee</th>
@@ -248,6 +259,8 @@ export default function ManageEmployees() {
           </tbody>
         </table>
         <Pagination currentPage={page} totalItems={employees.length} pageSize={pageSize} onPageChange={setPage} />
+          </>
+        )}
       </div>
     </div>
   );

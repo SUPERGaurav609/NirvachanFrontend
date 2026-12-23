@@ -3,26 +3,33 @@ import api from '../../api/axios';
 import { Search, Trash2 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import Pagination from '../../components/Pagination';
+import Loader from '../../components/Loader';
 
 export default function AllData() {
   const { user } = useAuth();
   const [records, setRecords] = useState([]);
   const [villages, setVillages] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
   const pageSize = 10;
   const [filters, setFilters] = useState({ village: '', actionType: '', status: '', search: '' });
 
   const load = async () => {
-    const params = new URLSearchParams();
-    Object.entries(filters).forEach(([k, v]) => {
-      if (v) params.append(k, v);
-    });
-    const [dRes, vRes] = await Promise.all([
-      api.get(`/panchayat/nirvachan-data?${params.toString()}`),
-      api.get('/panchayat/villages'),
-    ]);
-    setRecords(dRes.data);
-    setVillages(vRes.data);
+    setLoading(true);
+    try {
+      const params = new URLSearchParams();
+      Object.entries(filters).forEach(([k, v]) => {
+        if (v) params.append(k, v);
+      });
+      const [dRes, vRes] = await Promise.all([
+        api.get(`/panchayat/nirvachan-data?${params.toString()}`),
+        api.get('/panchayat/villages'),
+      ]);
+      setRecords(dRes.data);
+      setVillages(vRes.data);
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
@@ -93,7 +100,11 @@ export default function AllData() {
       </div>
 
       <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-x-auto">
-        <table className="w-full text-sm text-left">
+        {loading ? (
+          <Loader text="Loading Nirvachan data..." />
+        ) : (
+          <>
+            <table className="w-full text-sm text-left">
           <thead className="bg-slate-50 text-slate-600 text-xs uppercase">
             <tr>
               <th className="px-4 py-3">Voter Details</th>
@@ -161,6 +172,8 @@ export default function AllData() {
           </tbody>
         </table>
         <Pagination currentPage={page} totalItems={records.length} pageSize={pageSize} onPageChange={setPage} />
+          </>
+        )}
       </div>
     </div>
   );

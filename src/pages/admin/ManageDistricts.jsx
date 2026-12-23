@@ -2,18 +2,25 @@ import { useEffect, useState } from 'react';
 import api from '../../api/axios';
 import { Plus, Pencil, Trash2 } from 'lucide-react';
 import Pagination from '../../components/Pagination';
+import Loader from '../../components/Loader';
 
 export default function ManageDistricts() {
   const [districts, setDistricts] = useState([]);
   const [form, setForm] = useState({ name: '', code: '', state: '' });
   const [editingId, setEditingId] = useState(null);
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
   const pageSize = 10;
 
   const load = async () => {
-    const res = await api.get('/admin/districts');
-    setDistricts(res.data);
+    setLoading(true);
+    try {
+      const res = await api.get('/admin/districts');
+      setDistricts(res.data);
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
@@ -103,7 +110,11 @@ export default function ManageDistricts() {
       </form>
 
       <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-        <table className="w-full text-sm text-left">
+        {loading ? (
+          <Loader text="Loading districts..." />
+        ) : (
+          <>
+            <table className="w-full text-sm text-left">
           <thead className="bg-slate-50 text-slate-600 text-xs uppercase">
             <tr>
               <th className="px-4 py-3">District Name</th>
@@ -131,6 +142,8 @@ export default function ManageDistricts() {
           </tbody>
         </table>
         <Pagination currentPage={page} totalItems={districts.length} pageSize={pageSize} onPageChange={setPage} />
+          </>
+        )}
       </div>
     </div>
   );

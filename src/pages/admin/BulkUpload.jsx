@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import api from '../../api/axios';
 import { FileUp, FileText } from 'lucide-react';
 import Pagination from '../../components/Pagination';
+import Loader from '../../components/Loader';
 
 export default function BulkUpload() {
   const [uploads, setUploads] = useState([]);
@@ -14,20 +15,26 @@ export default function BulkUpload() {
   const [file, setFile] = useState(null);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
   const pageSize = 10;
 
   const load = async () => {
-    const [uRes, dRes, pRes, vRes] = await Promise.all([
-      api.get('/admin/bulk-uploads'),
-      api.get('/admin/districts'),
-      api.get('/admin/panchayats'),
-      api.get('/admin/villages'),
-    ]);
-    setUploads(uRes.data);
-    setDistricts(dRes.data);
-    setPanchayats(pRes.data);
-    setVillages(vRes.data);
+    setLoading(true);
+    try {
+      const [uRes, dRes, pRes, vRes] = await Promise.all([
+        api.get('/admin/bulk-uploads'),
+        api.get('/admin/districts'),
+        api.get('/admin/panchayats'),
+        api.get('/admin/villages'),
+      ]);
+      setUploads(uRes.data);
+      setDistricts(dRes.data);
+      setPanchayats(pRes.data);
+      setVillages(vRes.data);
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
@@ -136,7 +143,11 @@ export default function BulkUpload() {
       </form>
 
       <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-x-auto">
-        <table className="w-full text-sm text-left">
+        {loading ? (
+          <Loader text="Loading uploaded PDFs..." />
+        ) : (
+          <>
+            <table className="w-full text-sm text-left">
           <thead className="bg-slate-50 text-slate-600 text-xs uppercase">
             <tr>
               <th className="px-4 py-3">File Name</th>
@@ -171,6 +182,8 @@ export default function BulkUpload() {
           </tbody>
         </table>
         <Pagination currentPage={page} totalItems={uploads.length} pageSize={pageSize} onPageChange={setPage} />
+          </>
+        )}
       </div>
     </div>
   );

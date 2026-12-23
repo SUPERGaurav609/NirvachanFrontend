@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import api from '../../api/axios';
 import { Plus, Pencil, Trash2 } from 'lucide-react';
 import Pagination from '../../components/Pagination';
+import Loader from '../../components/Loader';
 
 export default function ManagePanchayats() {
   const [panchayats, setPanchayats] = useState([]);
@@ -9,13 +10,19 @@ export default function ManagePanchayats() {
   const [form, setForm] = useState({ name: '', code: '', district: '' });
   const [editingId, setEditingId] = useState(null);
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
   const pageSize = 10;
 
   const load = async () => {
-    const [pRes, dRes] = await Promise.all([api.get('/admin/panchayats'), api.get('/admin/districts')]);
-    setPanchayats(pRes.data);
-    setDistricts(dRes.data);
+    setLoading(true);
+    try {
+      const [pRes, dRes] = await Promise.all([api.get('/admin/panchayats'), api.get('/admin/districts')]);
+      setPanchayats(pRes.data);
+      setDistricts(dRes.data);
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
@@ -111,7 +118,11 @@ export default function ManagePanchayats() {
       </form>
 
       <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-        <table className="w-full text-sm text-left">
+        {loading ? (
+          <Loader text="Loading panchayats..." />
+        ) : (
+          <>
+            <table className="w-full text-sm text-left">
           <thead className="bg-slate-50 text-slate-600 text-xs uppercase">
             <tr>
               <th className="px-4 py-3">Panchayat Name</th>
@@ -139,6 +150,8 @@ export default function ManagePanchayats() {
           </tbody>
         </table>
         <Pagination currentPage={page} totalItems={panchayats.length} pageSize={pageSize} onPageChange={setPage} />
+          </>
+        )}
       </div>
     </div>
   );

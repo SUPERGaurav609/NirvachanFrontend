@@ -31,9 +31,9 @@ export default function Layout({ children }) {
     { to: '/admin/districts', label: 'Manage Distt', icon: MapPin },
     { to: '/admin/panchayats', label: 'Manage Panchayat', icon: Building2 },
     { to: '/admin/villages', label: 'Manage Village', icon: Home },
-    { to: '/admin/employees', label: 'Panchayat Employees', icon: Users },
     { to: '/admin/bulk-upload', label: 'Bulk Upload (PDF)', icon: FileUp },
     { to: '/admin/panchayat-data', label: 'Data by Panchayat', icon: Database },
+    { to: '/admin/employees', label: 'Panchayat Employees', icon: Users },
     { to: '/admin/profile', label: 'Admin Profile', icon: UserCircle },
     { to: '/admin/change-password', label: 'Change Password', icon: KeyRound },
   ];

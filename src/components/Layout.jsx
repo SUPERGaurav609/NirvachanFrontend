@@ -65,26 +65,26 @@ export default function Layout({ children }) {
 
       {/* Sidebar */}
       <aside
-        className={`fixed lg:static inset-y-0 left-0 z-40 w-64 bg-slate-900 text-slate-100 flex flex-col transition-transform duration-200 ${
+        className={`fixed lg:static inset-y-0 left-0 z-40 w-64 bg-white border-r border-orange-100 text-slate-800 flex flex-col transition-transform duration-200 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
-        <div className="h-16 px-5 flex items-center justify-between border-b border-slate-800">
+        <div className="h-16 px-5 flex items-center justify-between border-b border-orange-100 bg-gradient-to-r from-orange-50/80 via-sky-50/60 to-emerald-50/80">
           <div className="flex items-center gap-2.5">
             <img
               src="/eci-logo.jpg"
               alt="ECI Logo"
-              className="w-9 h-9 rounded-lg object-contain bg-white p-0.5 shrink-0"
+              className="w-9 h-9 rounded-lg object-contain bg-white p-0.5 shrink-0 shadow-sm"
             />
             <div>
-              <h1 className="font-bold text-sm leading-tight">Nirvachan</h1>
-              <p className="text-[11px] text-slate-400">
+              <h1 className="font-bold text-sm leading-tight text-slate-800">Nirvachan</h1>
+              <p className="text-[11px] text-orange-600 font-medium">
                 {isAdmin ? 'Admin Panel' : 'Panchayat Panel'}
               </p>
             </div>
           </div>
           <button
-            className="lg:hidden text-slate-400 hover:text-white"
+            className="lg:hidden text-slate-500 hover:text-slate-800"
             onClick={() => setSidebarOpen(false)}
           >
             <X className="w-5 h-5" />
@@ -103,8 +103,8 @@ export default function Layout({ children }) {
                 className={({ isActive }) =>
                   `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                     isActive
-                      ? 'bg-indigo-600 text-white'
-                      : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                      ? 'bg-gradient-to-r from-orange-500 to-emerald-600 text-white shadow-sm'
+                      : 'text-slate-600 hover:bg-orange-50 hover:text-orange-700'
                   }`
                 }
               >
@@ -115,10 +115,10 @@ export default function Layout({ children }) {
           })}
         </nav>
 
-        <div className="p-3 border-t border-slate-800">
+        <div className="p-3 border-t border-orange-100">
           <button
             onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
+            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
           >
             <LogOut className="w-4 h-4" />
             <span>Logout</span>
@@ -148,7 +148,7 @@ export default function Layout({ children }) {
                 {isAdmin ? 'Administrator' : `${user?.employeeCode || 'Employee'} • ${user?.district?.name || ''}`}
               </p>
             </div>
-            <div className="w-9 h-9 rounded-full bg-indigo-100 text-indigo-700 font-semibold flex items-center justify-center text-sm">
+            <div className="w-9 h-9 rounded-full bg-gradient-to-br from-orange-100 to-emerald-100 text-orange-700 font-semibold flex items-center justify-center text-sm border border-orange-200">
               {user?.name?.charAt(0)?.toUpperCase() || 'U'}
             </div>
           </div>

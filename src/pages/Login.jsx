@@ -36,9 +36,9 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 flex items-center justify-center p-4">
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden">
-        <div className="bg-indigo-600 px-6 py-6 text-white text-center">
+    <div className="min-h-screen bg-gradient-to-br from-orange-50 via-sky-50 to-emerald-50 flex items-center justify-center p-4">
+      <div className="w-full max-w-md bg-white rounded-2xl shadow-xl border border-orange-100 overflow-hidden">
+        <div className="bg-gradient-to-r from-orange-500 via-sky-600 to-emerald-600 px-6 py-6 text-white text-center">
           <img
             src="/eci-logo.jpg"
             alt="ECI Logo"
@@ -59,7 +59,7 @@ export default function Login() {
               }}
               className={`flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-semibold transition-all cursor-pointer ${
                 roleTab === 'admin'
-                  ? 'bg-white text-indigo-600 shadow-sm'
+                  ? 'bg-white text-orange-600 shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -74,7 +74,7 @@ export default function Login() {
               }}
               className={`flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-semibold transition-all cursor-pointer ${
                 roleTab === 'panchayat'
-                  ? 'bg-white text-indigo-600 shadow-sm'
+                  ? 'bg-white text-emerald-700 shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -124,7 +124,7 @@ export default function Login() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white font-semibold rounded-lg text-sm transition-colors cursor-pointer"
+              className="w-full py-2.5 bg-gradient-to-r from-orange-500 to-emerald-600 hover:from-orange-600 hover:to-emerald-700 disabled:opacity-60 text-white font-semibold rounded-lg text-sm transition-all cursor-pointer"
             >
               {loading ? 'Signing in...' : `Sign in as ${roleTab === 'admin' ? 'Admin' : 'Panchayat Employee'}`}
             </button>

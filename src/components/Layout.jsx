@@ -1,0 +1,161 @@
+import { useState } from 'react';
+import { NavLink, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import {
+  LayoutDashboard,
+  MapPin,
+  Building2,
+  Home,
+  Users,
+  FileUp,
+  Database,
+  UserCircle,
+  KeyRound,
+  LogOut,
+  Menu,
+  X,
+  FilePlus2,
+  ListChecks,
+  ShieldCheck,
+} from 'lucide-react';
+
+export default function Layout({ children }) {
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  const isAdmin = user?.role === 'admin';
+
+  const adminLinks = [
+    { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true },
+    { to: '/admin/districts', label: 'Manage Distt', icon: MapPin },
+    { to: '/admin/panchayats', label: 'Manage Panchayat', icon: Building2 },
+    { to: '/admin/villages', label: 'Manage Village', icon: Home },
+    { to: '/admin/employees', label: 'Panchayat Employees', icon: Users },
+    { to: '/admin/bulk-upload', label: 'Bulk Upload (PDF)', icon: FileUp },
+    { to: '/admin/panchayat-data', label: 'Data by Panchayat', icon: Database },
+    { to: '/admin/profile', label: 'Admin Profile', icon: UserCircle },
+    { to: '/admin/change-password', label: 'Change Password', icon: KeyRound },
+  ];
+
+  const panchayatLinks = [
+    { to: '/panchayat', label: 'Dashboard', icon: LayoutDashboard, end: true },
+    { to: '/panchayat/manage-data', label: 'Manage Nirvachan Data', icon: FilePlus2 },
+    { to: '/panchayat/all-data', label: 'All Data', icon: ListChecks },
+    { to: '/panchayat/profile', label: 'Profile', icon: UserCircle },
+    { to: '/panchayat/change-password', label: 'Change Password', icon: KeyRound },
+  ];
+
+  const links = isAdmin ? adminLinks : panchayatLinks;
+
+  const handleLogout = () => {
+    logout();
+    navigate('/login');
+  };
+
+  return (
+    <div className="min-h-screen flex bg-gradient-to-br from-orange-50/60 via-sky-50/40 to-emerald-50/60">
+      {/* Mobile overlay */}
+      {sidebarOpen && (
+        <div
+          className="fixed inset-0 bg-black/40 z-30 lg:hidden"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+
+      {/* Sidebar */}
+      <aside
+        className={`fixed lg:static inset-y-0 left-0 z-40 w-64 bg-slate-900 text-slate-100 flex flex-col transition-transform duration-200 ${
+          sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
+        }`}
+      >
+        <div className="h-16 px-5 flex items-center justify-between border-b border-slate-800">
+          <div className="flex items-center gap-2.5">
+            <img
+              src="/eci-logo.jpg"
+              alt="ECI Logo"
+              className="w-9 h-9 rounded-lg object-contain bg-white p-0.5 shrink-0"
+            />
+            <div>
+              <h1 className="font-bold text-sm leading-tight">Nirvachan</h1>
+              <p className="text-[11px] text-slate-400">
+                {isAdmin ? 'Admin Panel' : 'Panchayat Panel'}
+              </p>
+            </div>
+          </div>
+          <button
+            className="lg:hidden text-slate-400 hover:text-white"
+            onClick={() => setSidebarOpen(false)}
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        <nav className="flex-1 overflow-y-auto py-4 px-3 space-y-1">
+          {links.map((item) => {
+            const Icon = item.icon;
+            return (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                onClick={() => setSidebarOpen(false)}
+                className={({ isActive }) =>
+                  `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                    isActive
+                      ? 'bg-indigo-600 text-white'
+                      : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                  }`
+                }
+              >
+                <Icon className="w-4 h-4 shrink-0" />
+                <span>{item.label}</span>
+              </NavLink>
+            );
+          })}
+        </nav>
+
+        <div className="p-3 border-t border-slate-800">
+          <button
+            onClick={handleLogout}
+            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
+          >
+            <LogOut className="w-4 h-4" />
+            <span>Logout</span>
+          </button>
+        </div>
+      </aside>
+
+      {/* Main Content */}
+      <div className="flex-1 flex flex-col min-w-0">
+        <header className="h-16 bg-white border-b border-slate-200 px-4 lg:px-6 flex items-center justify-between sticky top-0 z-20">
+          <div className="flex items-center gap-3">
+            <button
+              className="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100"
+              onClick={() => setSidebarOpen(true)}
+            >
+              <Menu className="w-5 h-5" />
+            </button>
+            <h2 className="font-semibold text-slate-800 text-sm sm:text-base">
+              {isAdmin ? 'Admin Control Center' : `Panchayat: ${user?.panchayat?.name || 'Employee Portal'}`}
+            </h2>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <div className="text-right hidden sm:block">
+              <p className="text-sm font-medium text-slate-800">{user?.name}</p>
+              <p className="text-xs text-slate-500">
+                {isAdmin ? 'Administrator' : `${user?.employeeCode || 'Employee'} • ${user?.district?.name || ''}`}
+              </p>
+            </div>
+            <div className="w-9 h-9 rounded-full bg-indigo-100 text-indigo-700 font-semibold flex items-center justify-center text-sm">
+              {user?.name?.charAt(0)?.toUpperCase() || 'U'}
+            </div>
+          </div>
+        </header>
+
+        <main className="flex-1 p-4 lg:p-6 overflow-x-hidden">{children}</main>
+      </div>
+    </div>
+  );
+}

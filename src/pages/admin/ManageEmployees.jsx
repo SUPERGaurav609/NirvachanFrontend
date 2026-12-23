@@ -11,7 +11,6 @@ export default function ManageEmployees() {
   const [form, setForm] = useState({
     name: '',
     email: '',
-    password: '',
     phone: '',
     district: '',
     panchayat: '',
@@ -60,7 +59,6 @@ export default function ManageEmployees() {
       setForm({
         name: '',
         email: '',
-        password: '',
         phone: '',
         district: '',
         panchayat: '',
@@ -79,7 +77,6 @@ export default function ManageEmployees() {
     setForm({
       name: emp.name,
       email: emp.email,
-      password: '',
       phone: emp.phone || '',
       district: emp.district?._id || '',
       panchayat: emp.panchayat?._id || '',
@@ -118,14 +115,6 @@ export default function ManageEmployees() {
             placeholder="Email Address *"
             value={form.email}
             onChange={(e) => setForm({ ...form, email: e.target.value })}
-            className="px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-indigo-500"
-          />
-          <input
-            type="password"
-            required={!editingId}
-            placeholder={editingId ? 'New Password (optional)' : 'Password *'}
-            value={form.password}
-            onChange={(e) => setForm({ ...form, password: e.target.value })}
             className="px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-indigo-500"
           />
           <input
@@ -221,6 +210,7 @@ export default function ManageEmployees() {
             <tr>
               <th className="px-4 py-3 w-16">S.No.</th>
               <th className="px-4 py-3">Employee</th>
+              <th className="px-4 py-3">Password</th>
               <th className="px-4 py-3">Code</th>
               <th className="px-4 py-3">District / Panchayat</th>
               <th className="px-4 py-3">Status</th>
@@ -235,6 +225,7 @@ export default function ManageEmployees() {
                   <p className="font-medium text-slate-800">{emp.name}</p>
                   <p className="text-xs text-slate-500">{emp.email}</p>
                 </td>
+                <td className="px-4 py-3 font-mono text-xs text-slate-700">{emp.password}</td>
                 <td className="px-4 py-3 text-slate-600">{emp.employeeCode}</td>
                 <td className="px-4 py-3 text-slate-600">
                   {emp.district?.name} / {emp.panchayat?.name}

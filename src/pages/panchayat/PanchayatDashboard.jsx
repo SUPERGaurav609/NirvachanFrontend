@@ -33,17 +33,17 @@ export default function PanchayatDashboard() {
         <p className="text-sm text-slate-500">Overview of Nirvachan data for your assigned Panchayat</p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
         {cards.map((c) => {
           const Icon = c.icon;
           return (
-            <div key={c.label} className="bg-white rounded-xl border border-slate-200 p-4 flex items-center gap-4 shadow-sm">
-              <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${c.color}`}>
-                <Icon className="w-6 h-6" />
+            <div key={c.label} className="bg-white rounded-xl border border-slate-200 p-3 sm:p-4 flex items-center gap-2.5 sm:gap-4 shadow-sm">
+              <div className={`w-9 h-9 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center shrink-0 ${c.color}`}>
+                <Icon className="w-4 h-4 sm:w-6 sm:h-6" />
               </div>
-              <div>
-                <p className="text-xs font-medium text-slate-500">{c.label}</p>
-                <p className="text-2xl font-bold text-slate-800">{c.value}</p>
+              <div className="min-w-0">
+                <p className="text-[11px] sm:text-xs font-medium text-slate-500 truncate">{c.label}</p>
+                <p className="text-lg sm:text-2xl font-bold text-slate-800">{c.value}</p>
               </div>
             </div>
           );

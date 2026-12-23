@@ -1,12 +1,15 @@
 import { useEffect, useState } from 'react';
 import api from '../../api/axios';
 import { Plus, Pencil, Trash2 } from 'lucide-react';
+import Pagination from '../../components/Pagination';
 
 export default function ManageDistricts() {
   const [districts, setDistricts] = useState([]);
   const [form, setForm] = useState({ name: '', code: '', state: '' });
   const [editingId, setEditingId] = useState(null);
   const [error, setError] = useState('');
+  const [page, setPage] = useState(1);
+  const pageSize = 10;
 
   const load = async () => {
     const res = await api.get('/admin/districts');
@@ -110,7 +113,7 @@ export default function ManageDistricts() {
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
-            {districts.map((d) => (
+            {districts.slice((page - 1) * pageSize, page * pageSize).map((d) => (
               <tr key={d._id} className="hover:bg-slate-50">
                 <td className="px-4 py-3 font-medium text-slate-800">{d.name}</td>
                 <td className="px-4 py-3 text-slate-600">{d.code || '-'}</td>
@@ -127,6 +130,7 @@ export default function ManageDistricts() {
             ))}
           </tbody>
         </table>
+        <Pagination currentPage={page} totalItems={districts.length} pageSize={pageSize} onPageChange={setPage} />
       </div>
     </div>
   );

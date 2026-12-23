@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import api from '../../api/axios';
 import { FileUp, FileText } from 'lucide-react';
+import Pagination from '../../components/Pagination';
 
 export default function BulkUpload() {
   const [uploads, setUploads] = useState([]);
@@ -13,6 +14,8 @@ export default function BulkUpload() {
   const [file, setFile] = useState(null);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState('');
+  const [page, setPage] = useState(1);
+  const pageSize = 10;
 
   const load = async () => {
     const [uRes, dRes, pRes, vRes] = await Promise.all([
@@ -151,7 +154,7 @@ export default function BulkUpload() {
                 </td>
               </tr>
             )}
-            {uploads.map((u) => (
+            {uploads.slice((page - 1) * pageSize, page * pageSize).map((u) => (
               <tr key={u._id} className="hover:bg-slate-50">
                 <td className="px-4 py-3 font-medium text-slate-800 flex items-center gap-2">
                   <FileText className="w-4 h-4 text-rose-500 shrink-0" />
@@ -167,6 +170,7 @@ export default function BulkUpload() {
             ))}
           </tbody>
         </table>
+        <Pagination currentPage={page} totalItems={uploads.length} pageSize={pageSize} onPageChange={setPage} />
       </div>
     </div>
   );

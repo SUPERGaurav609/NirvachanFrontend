@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import api from '../../api/axios';
 import { Plus, Pencil, Trash2 } from 'lucide-react';
+import Pagination from '../../components/Pagination';
 
 export default function ManageVillages() {
   const [villages, setVillages] = useState([]);
@@ -9,6 +10,8 @@ export default function ManageVillages() {
   const [form, setForm] = useState({ name: '', code: '', district: '', panchayat: '' });
   const [editingId, setEditingId] = useState(null);
   const [error, setError] = useState('');
+  const [page, setPage] = useState(1);
+  const pageSize = 10;
 
   const load = async () => {
     const [vRes, dRes, pRes] = await Promise.all([
@@ -147,7 +150,7 @@ export default function ManageVillages() {
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
-            {villages.map((v) => (
+            {villages.slice((page - 1) * pageSize, page * pageSize).map((v) => (
               <tr key={v._id} className="hover:bg-slate-50">
                 <td className="px-4 py-3 font-medium text-slate-800">{v.name}</td>
                 <td className="px-4 py-3 text-slate-600">{v.code || '-'}</td>
@@ -165,6 +168,7 @@ export default function ManageVillages() {
             ))}
           </tbody>
         </table>
+        <Pagination currentPage={page} totalItems={villages.length} pageSize={pageSize} onPageChange={setPage} />
       </div>
     </div>
   );

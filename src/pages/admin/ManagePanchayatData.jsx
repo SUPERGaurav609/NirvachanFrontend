@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react';
 import api from '../../api/axios';
 import { Check, X, Trash2, Search } from 'lucide-react';
+import Pagination from '../../components/Pagination';
 
 export default function ManagePanchayatData() {
   const [records, setRecords] = useState([]);
   const [employees, setEmployees] = useState([]);
   const [panchayats, setPanchayats] = useState([]);
+  const [page, setPage] = useState(1);
+  const pageSize = 10;
   const [filters, setFilters] = useState({
     panchayat: '',
     addedBy: '',
@@ -30,6 +33,7 @@ export default function ManagePanchayatData() {
   };
 
   useEffect(() => {
+    setPage(1);
     load();
   }, [filters.panchayat, filters.addedBy, filters.actionType, filters.status]);
 
@@ -137,7 +141,7 @@ export default function ManagePanchayatData() {
                 </td>
               </tr>
             )}
-            {records.map((r) => (
+            {records.slice((page - 1) * pageSize, page * pageSize).map((r) => (
               <tr key={r._id} className="hover:bg-slate-50">
                 <td className="px-4 py-3">
                   <p className="font-semibold text-slate-800">{r.voterName}</p>
@@ -204,6 +208,7 @@ export default function ManagePanchayatData() {
             ))}
           </tbody>
         </table>
+        <Pagination currentPage={page} totalItems={records.length} pageSize={pageSize} onPageChange={setPage} />
       </div>
     </div>
   );

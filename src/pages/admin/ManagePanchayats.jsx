@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import api from '../../api/axios';
 import { Plus, Pencil, Trash2 } from 'lucide-react';
+import Pagination from '../../components/Pagination';
 
 export default function ManagePanchayats() {
   const [panchayats, setPanchayats] = useState([]);
@@ -8,6 +9,8 @@ export default function ManagePanchayats() {
   const [form, setForm] = useState({ name: '', code: '', district: '' });
   const [editingId, setEditingId] = useState(null);
   const [error, setError] = useState('');
+  const [page, setPage] = useState(1);
+  const pageSize = 10;
 
   const load = async () => {
     const [pRes, dRes] = await Promise.all([api.get('/admin/panchayats'), api.get('/admin/districts')]);
@@ -118,7 +121,7 @@ export default function ManagePanchayats() {
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
-            {panchayats.map((p) => (
+            {panchayats.slice((page - 1) * pageSize, page * pageSize).map((p) => (
               <tr key={p._id} className="hover:bg-slate-50">
                 <td className="px-4 py-3 font-medium text-slate-800">{p.name}</td>
                 <td className="px-4 py-3 text-slate-600">{p.code || '-'}</td>
@@ -135,6 +138,7 @@ export default function ManagePanchayats() {
             ))}
           </tbody>
         </table>
+        <Pagination currentPage={page} totalItems={panchayats.length} pageSize={pageSize} onPageChange={setPage} />
       </div>
     </div>
   );

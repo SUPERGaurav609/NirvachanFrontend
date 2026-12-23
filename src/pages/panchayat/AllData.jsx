@@ -2,11 +2,14 @@ import { useEffect, useState } from 'react';
 import api from '../../api/axios';
 import { Search, Trash2 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import Pagination from '../../components/Pagination';
 
 export default function AllData() {
   const { user } = useAuth();
   const [records, setRecords] = useState([]);
   const [villages, setVillages] = useState([]);
+  const [page, setPage] = useState(1);
+  const pageSize = 10;
   const [filters, setFilters] = useState({ village: '', actionType: '', status: '', search: '' });
 
   const load = async () => {
@@ -23,6 +26,7 @@ export default function AllData() {
   };
 
   useEffect(() => {
+    setPage(1);
     load();
   }, [filters.village, filters.actionType, filters.status]);
 
@@ -108,7 +112,7 @@ export default function AllData() {
                 </td>
               </tr>
             )}
-            {records.map((r) => (
+            {records.slice((page - 1) * pageSize, page * pageSize).map((r) => (
               <tr key={r._id} className="hover:bg-slate-50">
                 <td className="px-4 py-3">
                   <p className="font-semibold text-slate-800">{r.voterName}</p>
@@ -156,6 +160,7 @@ export default function AllData() {
             ))}
           </tbody>
         </table>
+        <Pagination currentPage={page} totalItems={records.length} pageSize={pageSize} onPageChange={setPage} />
       </div>
     </div>
   );

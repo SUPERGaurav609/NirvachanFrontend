@@ -117,6 +117,7 @@ export default function ManageDistricts() {
             <table className="w-full text-sm text-left">
           <thead className="bg-slate-50 text-slate-600 text-xs uppercase">
             <tr>
+              <th className="px-4 py-3 w-16">S.No.</th>
               <th className="px-4 py-3">District Name</th>
               <th className="px-4 py-3">Code</th>
               <th className="px-4 py-3">State</th>
@@ -124,8 +125,9 @@ export default function ManageDistricts() {
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
-            {districts.slice((page - 1) * pageSize, page * pageSize).map((d) => (
+            {districts.slice((page - 1) * pageSize, page * pageSize).map((d, idx) => (
               <tr key={d._id} className="hover:bg-slate-50">
+                <td className="px-4 py-3 text-slate-500">{(page - 1) * pageSize + idx + 1}</td>
                 <td className="px-4 py-3 font-medium text-slate-800">{d.name}</td>
                 <td className="px-4 py-3 text-slate-600">{d.code || '-'}</td>
                 <td className="px-4 py-3 text-slate-600">{d.state || '-'}</td>

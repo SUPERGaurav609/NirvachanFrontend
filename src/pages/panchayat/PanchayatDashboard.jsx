@@ -58,6 +58,7 @@ export default function PanchayatDashboard() {
           <table className="w-full text-sm text-left">
             <thead className="bg-slate-50 text-slate-600 text-xs uppercase">
               <tr>
+                <th className="px-4 py-3 w-16">S.No.</th>
                 <th className="px-4 py-3">Voter Name</th>
                 <th className="px-4 py-3">Action</th>
                 <th className="px-4 py-3">Village</th>
@@ -68,13 +69,14 @@ export default function PanchayatDashboard() {
             <tbody className="divide-y divide-slate-100">
               {data?.recentRecords?.length === 0 && (
                 <tr>
-                  <td colSpan={5} className="px-4 py-6 text-center text-slate-500">
+                  <td colSpan={6} className="px-4 py-6 text-center text-slate-500">
                     No entries yet.
                   </td>
                 </tr>
               )}
-              {data?.recentRecords?.map((rec) => (
+              {data?.recentRecords?.map((rec, idx) => (
                 <tr key={rec._id} className="hover:bg-slate-50">
+                  <td className="px-4 py-3 text-slate-500">{idx + 1}</td>
                   <td className="px-4 py-3 font-medium text-slate-800">{rec.voterName}</td>
                   <td className="px-4 py-3">
                     <span

@@ -219,6 +219,7 @@ export default function ManageEmployees() {
             <table className="w-full text-sm text-left">
           <thead className="bg-slate-50 text-slate-600 text-xs uppercase">
             <tr>
+              <th className="px-4 py-3 w-16">S.No.</th>
               <th className="px-4 py-3">Employee</th>
               <th className="px-4 py-3">Code</th>
               <th className="px-4 py-3">District / Panchayat</th>
@@ -227,8 +228,9 @@ export default function ManageEmployees() {
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
-            {employees.slice((page - 1) * pageSize, page * pageSize).map((emp) => (
+            {employees.slice((page - 1) * pageSize, page * pageSize).map((emp, idx) => (
               <tr key={emp._id} className="hover:bg-slate-50">
+                <td className="px-4 py-3 text-slate-500">{(page - 1) * pageSize + idx + 1}</td>
                 <td className="px-4 py-3">
                   <p className="font-medium text-slate-800">{emp.name}</p>
                   <p className="text-xs text-slate-500">{emp.email}</p>

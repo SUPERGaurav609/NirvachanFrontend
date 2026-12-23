@@ -136,6 +136,7 @@ export default function ManagePanchayatData() {
             <table className="w-full text-sm text-left">
           <thead className="bg-slate-50 text-slate-600 text-xs uppercase">
             <tr>
+              <th className="px-4 py-3 w-16">S.No.</th>
               <th className="px-4 py-3">Voter Details</th>
               <th className="px-4 py-3">Action Type</th>
               <th className="px-4 py-3">Location</th>
@@ -147,13 +148,14 @@ export default function ManagePanchayatData() {
           <tbody className="divide-y divide-slate-100">
             {records.length === 0 && (
               <tr>
-                <td colSpan={6} className="px-4 py-8 text-center text-slate-500">
+                <td colSpan={7} className="px-4 py-8 text-center text-slate-500">
                   No records found.
                 </td>
               </tr>
             )}
-            {records.slice((page - 1) * pageSize, page * pageSize).map((r) => (
+            {records.slice((page - 1) * pageSize, page * pageSize).map((r, idx) => (
               <tr key={r._id} className="hover:bg-slate-50">
+                <td className="px-4 py-3 text-slate-500">{(page - 1) * pageSize + idx + 1}</td>
                 <td className="px-4 py-3">
                   <p className="font-semibold text-slate-800">{r.voterName}</p>
                   <p className="text-xs text-slate-500">

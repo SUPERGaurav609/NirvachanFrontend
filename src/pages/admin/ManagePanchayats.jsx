@@ -125,6 +125,7 @@ export default function ManagePanchayats() {
             <table className="w-full text-sm text-left">
           <thead className="bg-slate-50 text-slate-600 text-xs uppercase">
             <tr>
+              <th className="px-4 py-3 w-16">S.No.</th>
               <th className="px-4 py-3">Panchayat Name</th>
               <th className="px-4 py-3">Code</th>
               <th className="px-4 py-3">District</th>
@@ -132,8 +133,9 @@ export default function ManagePanchayats() {
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
-            {panchayats.slice((page - 1) * pageSize, page * pageSize).map((p) => (
+            {panchayats.slice((page - 1) * pageSize, page * pageSize).map((p, idx) => (
               <tr key={p._id} className="hover:bg-slate-50">
+                <td className="px-4 py-3 text-slate-500">{(page - 1) * pageSize + idx + 1}</td>
                 <td className="px-4 py-3 font-medium text-slate-800">{p.name}</td>
                 <td className="px-4 py-3 text-slate-600">{p.code || '-'}</td>
                 <td className="px-4 py-3 text-slate-600">{p.district?.name || '-'}</td>

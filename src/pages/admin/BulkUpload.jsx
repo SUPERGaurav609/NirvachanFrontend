@@ -150,6 +150,7 @@ export default function BulkUpload() {
             <table className="w-full text-sm text-left">
           <thead className="bg-slate-50 text-slate-600 text-xs uppercase">
             <tr>
+              <th className="px-4 py-3 w-16">S.No.</th>
               <th className="px-4 py-3">File Name</th>
               <th className="px-4 py-3">Location</th>
               <th className="px-4 py-3">Pages</th>
@@ -160,13 +161,14 @@ export default function BulkUpload() {
           <tbody className="divide-y divide-slate-100">
             {uploads.length === 0 && (
               <tr>
-                <td colSpan={5} className="px-4 py-6 text-center text-slate-500">
+                <td colSpan={6} className="px-4 py-6 text-center text-slate-500">
                   No PDFs uploaded yet.
                 </td>
               </tr>
             )}
-            {uploads.slice((page - 1) * pageSize, page * pageSize).map((u) => (
+            {uploads.slice((page - 1) * pageSize, page * pageSize).map((u, idx) => (
               <tr key={u._id} className="hover:bg-slate-50">
+                <td className="px-4 py-3 text-slate-500">{(page - 1) * pageSize + idx + 1}</td>
                 <td className="px-4 py-3 font-medium text-slate-800 flex items-center gap-2">
                   <FileText className="w-4 h-4 text-rose-500 shrink-0" />
                   <span>{u.originalName}</span>

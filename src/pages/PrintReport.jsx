@@ -149,7 +149,7 @@ export default function PrintReport() {
               onChange={(e) => setFilters({ ...filters, panchayat: e.target.value })}
               className="px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none"
             >
-              <option value="">ग्राम पंचायत चुनें (All Panchayats)</option>
+              <option value="">तहसील चुनें (All Tahsils)</option>
               {masters.panchayats.map((p) => <option key={p._id} value={p._id}>{p.name}</option>)}
             </select>
           )}
@@ -229,7 +229,7 @@ export default function PrintReport() {
                 <th className="px-3 py-3">क्र०</th>
                 <th className="px-3 py-3">जिला</th>
                 <th className="px-3 py-3">विकास खण्ड</th>
-                <th className="px-3 py-3">ग्राम पंचायत</th>
+                <th className="px-3 py-3">तहसील</th>
                 <th className="px-3 py-3">मकान नं०</th>
                 <th className="px-3 py-3">निर्वाचक का नाम</th>
                 <th className="px-3 py-3">पिता/पति/माता का नाम</th>

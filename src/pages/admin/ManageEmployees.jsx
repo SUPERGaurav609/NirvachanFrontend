@@ -93,11 +93,11 @@ export default function ManageEmployees() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-xl font-bold text-slate-800">Manage Panchayat Employees</h1>
+      <h1 className="text-xl font-bold text-slate-800">Manage Tahsil Employees</h1>
 
       <form onSubmit={handleSubmit} className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4">
         <h2 className="font-semibold text-slate-700 text-sm">
-          {editingId ? 'Edit Panchayat Employee' : 'Create New Panchayat Employee'}
+          {editingId ? 'Edit Tahsil Employee' : 'Create New Tahsil Employee'}
         </h2>
         {error && <p className="text-sm text-rose-600">{error}</p>}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -143,7 +143,7 @@ export default function ManageEmployees() {
             onChange={(e) => setForm({ ...form, panchayat: e.target.value })}
             className="px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-indigo-500"
           >
-            <option value="">Select Panchayat *</option>
+            <option value="">Select Tahsil *</option>
             {filteredPanchayats.map((p) => (
               <option key={p._id} value={p._id}>
                 {p.name}
@@ -212,7 +212,7 @@ export default function ManageEmployees() {
               <th className="px-4 py-3">Employee</th>
               <th className="px-4 py-3">Password</th>
               <th className="px-4 py-3">Code</th>
-              <th className="px-4 py-3">District / Panchayat</th>
+              <th className="px-4 py-3">District / Tahsil</th>
               <th className="px-4 py-3">Status</th>
               <th className="px-4 py-3 text-right">Actions</th>
             </tr>

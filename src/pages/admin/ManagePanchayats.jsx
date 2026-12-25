@@ -59,10 +59,10 @@ export default function ManagePanchayats() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-xl font-bold text-slate-800">Manage Panchayat</h1>
+      <h1 className="text-xl font-bold text-slate-800">तहसील प्रबंधन (Manage Tahsil)</h1>
 
       <form onSubmit={handleSubmit} className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4">
-        <h2 className="font-semibold text-slate-700 text-sm">{editingId ? 'Edit Panchayat' : 'Add New Panchayat'}</h2>
+        <h2 className="font-semibold text-slate-700 text-sm">{editingId ? 'तहसील संपादित करें (Edit Tahsil)' : 'नई तहसील जोड़ें (Add New Tahsil)'}</h2>
         {error && <p className="text-sm text-rose-600">{error}</p>}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <select
@@ -81,7 +81,7 @@ export default function ManagePanchayats() {
           <input
             type="text"
             required
-            placeholder="Panchayat Name *"
+            placeholder="तहसील का नाम (Tahsil Name) *"
             value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
             className="px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-indigo-500"
@@ -100,7 +100,7 @@ export default function ManagePanchayats() {
             className="inline-flex items-center gap-1.5 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-lg cursor-pointer"
           >
             <Plus className="w-4 h-4" />
-            {editingId ? 'Update Panchayat' : 'Add Panchayat'}
+            {editingId ? 'तहसील अपडेट करें' : 'तहसील जोड़ें'}
           </button>
           {editingId && (
             <button
@@ -126,7 +126,7 @@ export default function ManagePanchayats() {
           <thead className="bg-slate-50 text-slate-600 text-xs uppercase">
             <tr>
               <th className="px-4 py-3 w-16">S.No.</th>
-              <th className="px-4 py-3">Panchayat Name</th>
+              <th className="px-4 py-3">तहसील (Tahsil Name)</th>
               <th className="px-4 py-3">Code</th>
               <th className="px-4 py-3">District</th>
               <th className="px-4 py-3 text-right">Actions</th>

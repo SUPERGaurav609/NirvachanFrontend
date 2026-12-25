@@ -35,7 +35,7 @@ export default function Layout({ children }) {
     { to: '/admin', label: 'डैशबोर्ड (Dashboard)', icon: LayoutDashboard, end: true },
     { to: '/admin/districts', label: 'जिला (Distt)', icon: MapPin },
     { to: '/admin/blocks', label: 'विकास खण्ड (Block)', icon: Landmark },
-    { to: '/admin/panchayats', label: 'ग्राम पंचायत (Panchayat)', icon: Building2 },
+    { to: '/admin/panchayats', label: 'तहसील (Tahsil)', icon: Building2 },
     { to: '/admin/polling-centers', label: 'मतदान केन्द्र (Center)', icon: Vote },
     { to: '/admin/polling-booths', label: 'मतदान स्थल (Booth)', icon: MapPinned },
     { to: '/admin/wards', label: 'वार्ड नं० (Ward)', icon: Hash },
@@ -43,7 +43,7 @@ export default function Layout({ children }) {
     { to: '/admin/bulk-upload', label: 'Bulk Upload (PDF)', icon: FileUp },
     { to: '/admin/panchayat-data', label: 'डेटा प्रबंधन (Data)', icon: Database },
     { to: '/admin/print-report', label: 'प्रिंट / Export / PDF', icon: Printer },
-    { to: '/admin/employees', label: 'Panchayat Employees', icon: Users },
+    { to: '/admin/employees', label: 'Tahsil Employees', icon: Users },
     { to: '/admin/profile', label: 'Admin Profile', icon: UserCircle },
     { to: '/admin/change-password', label: 'Change Password', icon: KeyRound },
   ];
@@ -90,7 +90,7 @@ export default function Layout({ children }) {
             <div>
               <h1 className="font-bold text-sm leading-tight text-slate-800">Nirvachan</h1>
               <p className="text-[11px] text-orange-600 font-medium">
-                {isAdmin ? 'Admin Panel' : 'Panchayat Panel'}
+                {isAdmin ? 'Admin Panel' : 'Tahsil Panel'}
               </p>
             </div>
           </div>
@@ -148,7 +148,7 @@ export default function Layout({ children }) {
               <Menu className="w-5 h-5" />
             </button>
             <h2 className="font-semibold text-slate-800 text-sm sm:text-base">
-              {isAdmin ? 'Admin Control Center' : `Panchayat: ${user?.panchayat?.name || 'Employee Portal'}`}
+              {isAdmin ? 'Admin Control Center' : `Tahsil: ${user?.panchayat?.name || 'Employee Portal'}`}
             </h2>
           </div>
 

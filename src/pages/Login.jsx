@@ -68,7 +68,7 @@ export default function Login() {
               }`}
             >
               <Users className="w-4 h-4" />
-              Panchayat Login
+              Tahsil Login
             </button>
           </div>
 
@@ -115,7 +115,7 @@ export default function Login() {
               disabled={loading}
               className="w-full py-2.5 bg-gradient-to-r from-orange-500 to-emerald-600 hover:from-orange-600 hover:to-emerald-700 disabled:opacity-60 text-white font-semibold rounded-lg text-sm transition-all cursor-pointer"
             >
-              {loading ? 'Signing in...' : `Sign in as ${roleTab === 'admin' ? 'Admin' : 'Panchayat Employee'}`}
+              {loading ? 'Signing in...' : `Sign in as ${roleTab === 'admin' ? 'Admin' : 'Tahsil Employee'}`}
             </button>
           </form>
         </div>

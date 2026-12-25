@@ -3,7 +3,13 @@ import api from '../../api/axios';
 import { UserPlus, HeartOff, Skull, CheckCircle2 } from 'lucide-react';
 
 export default function ManageNirvachanData() {
-  const [villages, setVillages] = useState([]);
+  const [masters, setMasters] = useState({
+    blocks: [],
+    pollingCenters: [],
+    pollingBooths: [],
+    wards: [],
+    villages: [],
+  });
   const [actionType, setActionType] = useState('NEW_ADD');
   const [form, setForm] = useState({
     voterName: '',
@@ -14,6 +20,11 @@ export default function ManageNirvachanData() {
     epicNumber: '',
     houseNumber: '',
     mobile: '',
+    block: '',
+    pollingCenter: '',
+    pollingBooth: '',
+    ward: '',
+    attachedWard: '',
     village: '',
     remarks: '',
   });
@@ -22,7 +33,7 @@ export default function ManageNirvachanData() {
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
-    api.get('/panchayat/villages').then((res) => setVillages(res.data));
+    api.get('/panchayat/masters').then((res) => setMasters(res.data));
   }, []);
 
   const handleSubmit = async (e) => {
@@ -103,15 +114,81 @@ export default function ManageNirvachanData() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <div>
-            <label className="block text-xs font-medium text-slate-600 mb-1">Village *</label>
+            <label className="block text-xs font-medium text-slate-600 mb-1">विकास खण्ड (Block)</label>
+            <select
+              value={form.block}
+              onChange={(e) => setForm({ ...form, block: e.target.value })}
+              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-orange-500"
+            >
+              <option value="">विकास खण्ड चुनें</option>
+              {masters.blocks.map((b) => (
+                <option key={b._id} value={b._id}>{b.name}</option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-xs font-medium text-slate-600 mb-1">मतदान केन्द्र (Polling Center)</label>
+            <select
+              value={form.pollingCenter}
+              onChange={(e) => setForm({ ...form, pollingCenter: e.target.value })}
+              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-orange-500"
+            >
+              <option value="">मतदान केन्द्र चुनें</option>
+              {masters.pollingCenters.map((c) => (
+                <option key={c._id} value={c._id}>{c.name}</option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-xs font-medium text-slate-600 mb-1">मतदान स्थल (Polling Booth)</label>
+            <select
+              value={form.pollingBooth}
+              onChange={(e) => setForm({ ...form, pollingBooth: e.target.value })}
+              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-orange-500"
+            >
+              <option value="">मतदान स्थल चुनें</option>
+              {masters.pollingBooths.map((b) => (
+                <option key={b._id} value={b._id}>{b.name}</option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-xs font-medium text-slate-600 mb-1">वार्ड नं० (Ward No.)</label>
+            <select
+              value={form.ward}
+              onChange={(e) => setForm({ ...form, ward: e.target.value })}
+              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-orange-500"
+            >
+              <option value="">वार्ड नं० चुनें</option>
+              {masters.wards.map((w) => (
+                <option key={w._id} value={w._id}>वार्ड {w.wardNumber}</option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-xs font-medium text-slate-600 mb-1">सम्बद्ध वार्ड (Attached Ward)</label>
+            <input
+              type="text"
+              value={form.attachedWard}
+              onChange={(e) => setForm({ ...form, attachedWard: e.target.value })}
+              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-orange-500"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-medium text-slate-600 mb-1">राजस्व ग्राम (Village) *</label>
             <select
               required
               value={form.village}
               onChange={(e) => setForm({ ...form, village: e.target.value })}
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-orange-500"
             >
-              <option value="">Select Village</option>
-              {villages.map((v) => (
+              <option value="">राजस्व ग्राम चुनें</option>
+              {masters.villages.map((v) => (
                 <option key={v._id} value={v._id}>
                   {v.name}
                 </option>

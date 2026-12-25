@@ -17,6 +17,11 @@ import {
   FilePlus2,
   ListChecks,
   ShieldCheck,
+  Landmark,
+  Vote,
+  MapPinned,
+  Hash,
+  Printer,
 } from 'lucide-react';
 
 export default function Layout({ children }) {
@@ -27,21 +32,27 @@ export default function Layout({ children }) {
   const isAdmin = user?.role === 'admin';
 
   const adminLinks = [
-    { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true },
-    { to: '/admin/districts', label: 'Manage Distt', icon: MapPin },
-    { to: '/admin/panchayats', label: 'Manage Panchayat', icon: Building2 },
-    { to: '/admin/villages', label: 'Manage Village', icon: Home },
+    { to: '/admin', label: 'डैशबोर्ड (Dashboard)', icon: LayoutDashboard, end: true },
+    { to: '/admin/districts', label: 'जिला (Distt)', icon: MapPin },
+    { to: '/admin/blocks', label: 'विकास खण्ड (Block)', icon: Landmark },
+    { to: '/admin/panchayats', label: 'ग्राम पंचायत (Panchayat)', icon: Building2 },
+    { to: '/admin/polling-centers', label: 'मतदान केन्द्र (Center)', icon: Vote },
+    { to: '/admin/polling-booths', label: 'मतदान स्थल (Booth)', icon: MapPinned },
+    { to: '/admin/wards', label: 'वार्ड नं० (Ward)', icon: Hash },
+    { to: '/admin/villages', label: 'राजस्व ग्राम (Village)', icon: Home },
     { to: '/admin/bulk-upload', label: 'Bulk Upload (PDF)', icon: FileUp },
-    { to: '/admin/panchayat-data', label: 'Data by Panchayat', icon: Database },
+    { to: '/admin/panchayat-data', label: 'डेटा प्रबंधन (Data)', icon: Database },
+    { to: '/admin/print-report', label: 'प्रिंट / Export / PDF', icon: Printer },
     { to: '/admin/employees', label: 'Panchayat Employees', icon: Users },
     { to: '/admin/profile', label: 'Admin Profile', icon: UserCircle },
     { to: '/admin/change-password', label: 'Change Password', icon: KeyRound },
   ];
 
   const panchayatLinks = [
-    { to: '/panchayat', label: 'Dashboard', icon: LayoutDashboard, end: true },
-    { to: '/panchayat/manage-data', label: 'Manage Nirvachan Data', icon: FilePlus2 },
-    { to: '/panchayat/all-data', label: 'All Data', icon: ListChecks },
+    { to: '/panchayat', label: 'डैशबोर्ड (Dashboard)', icon: LayoutDashboard, end: true },
+    { to: '/panchayat/manage-data', label: 'नया डेटा जोड़ें', icon: FilePlus2 },
+    { to: '/panchayat/all-data', label: 'सभी डेटा (All Data)', icon: ListChecks },
+    { to: '/panchayat/print-report', label: 'प्रिंट / Export / PDF', icon: Printer },
     { to: '/panchayat/profile', label: 'Profile', icon: UserCircle },
     { to: '/panchayat/change-password', label: 'Change Password', icon: KeyRound },
   ];

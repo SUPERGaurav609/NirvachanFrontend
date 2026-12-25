@@ -23,8 +23,8 @@ export default function AdminDashboard() {
     { label: 'Total Villages', value: stats.totalVillages || 0, icon: Home, color: 'bg-violet-50 text-violet-600' },
     { label: 'Panchayat Employees', value: stats.totalEmployees || 0, icon: Users, color: 'bg-emerald-50 text-emerald-600' },
     { label: 'Total Nirvachan Data', value: stats.totalRecords || 0, icon: Database, color: 'bg-slate-100 text-slate-700' },
-    { label: 'New Voter Added', value: stats.newAddCount || 0, icon: UserPlus, color: 'bg-green-50 text-green-600' },
-    { label: 'Married / Die Removed', value: (stats.marriedRemoveCount || 0) + (stats.dieRemoveCount || 0), icon: UserMinus, color: 'bg-rose-50 text-rose-600' },
+    { label: 'New Record', value: stats.newAddCount || 0, icon: UserPlus, color: 'bg-green-50 text-green-600' },
+    { label: 'Deletion / Sanshodhan', value: (stats.marriedRemoveCount || 0) + (stats.dieRemoveCount || 0), icon: UserMinus, color: 'bg-rose-50 text-rose-600' },
     { label: 'Pending Review', value: stats.pendingCount || 0, icon: Clock, color: 'bg-amber-50 text-amber-600' },
   ];
 
@@ -88,7 +88,11 @@ export default function AdminDashboard() {
                           : 'bg-rose-100 text-rose-700'
                       }`}
                     >
-                      {rec.actionType.replace('_', ' ')}
+                      {rec.actionType === 'NEW_ADD'
+                        ? 'New Record'
+                        : rec.actionType === 'MARRIED_REMOVE'
+                        ? 'Deletion'
+                        : 'Sanshodhan'}
                     </span>
                   </td>
                   <td className="px-4 py-3 text-slate-600">

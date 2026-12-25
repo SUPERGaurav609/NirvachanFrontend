@@ -21,8 +21,8 @@ export default function PanchayatDashboard() {
     { label: 'Villages in Panchayat', value: stats.totalVillages || 0, icon: Home, color: 'bg-blue-50 text-blue-600' },
     { label: 'Total Panchayat Records', value: stats.totalPanchayatRecords || 0, icon: Database, color: 'bg-indigo-50 text-indigo-600' },
     { label: 'Added By Me', value: stats.myRecordsCount || 0, icon: CheckCircle2, color: 'bg-emerald-50 text-emerald-600' },
-    { label: 'New Voter Added', value: stats.newAddCount || 0, icon: UserPlus, color: 'bg-green-50 text-green-600' },
-    { label: 'Married / Die Removed', value: (stats.marriedRemoveCount || 0) + (stats.dieRemoveCount || 0), icon: UserMinus, color: 'bg-rose-50 text-rose-600' },
+    { label: 'New Record', value: stats.newAddCount || 0, icon: UserPlus, color: 'bg-green-50 text-green-600' },
+    { label: 'Deletion / Sanshodhan', value: (stats.marriedRemoveCount || 0) + (stats.dieRemoveCount || 0), icon: UserMinus, color: 'bg-rose-50 text-rose-600' },
     { label: 'Pending Admin Review', value: stats.pendingCount || 0, icon: Clock, color: 'bg-amber-50 text-amber-600' },
   ];
 
@@ -86,7 +86,11 @@ export default function PanchayatDashboard() {
                           : 'bg-rose-100 text-rose-700'
                       }`}
                     >
-                      {rec.actionType.replace('_', ' ')}
+                      {rec.actionType === 'NEW_ADD'
+                        ? 'New Record'
+                        : rec.actionType === 'MARRIED_REMOVE'
+                        ? 'Deletion'
+                        : 'Sanshodhan'}
                     </span>
                   </td>
                   <td className="px-4 py-3 text-slate-600">{rec.village?.name || '-'}</td>

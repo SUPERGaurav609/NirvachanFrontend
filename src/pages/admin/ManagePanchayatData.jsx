@@ -110,9 +110,9 @@ export default function ManagePanchayatData() {
           className="px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none"
         >
           <option value="">All Action Types</option>
-          <option value="NEW_ADD">New Add</option>
-          <option value="MARRIED_REMOVE">Married Remove</option>
-          <option value="DIE_REMOVE">Die Person Remove</option>
+          <option value="NEW_ADD">New Record</option>
+          <option value="MARRIED_REMOVE">Deletion</option>
+          <option value="DIE_REMOVE">Sanshodhan</option>
         </select>
 
         <select
@@ -170,7 +170,11 @@ export default function ManagePanchayatData() {
                         : 'bg-rose-100 text-rose-700'
                     }`}
                   >
-                    {r.actionType.replace('_', ' ')}
+                    {r.actionType === 'NEW_ADD'
+                      ? 'New Record'
+                      : r.actionType === 'MARRIED_REMOVE'
+                      ? 'Deletion'
+                      : 'Sanshodhan'}
                   </span>
                 </td>
                 <td className="px-4 py-3 text-slate-600">

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import api from '../../api/axios';
-import { UserPlus, HeartOff, Skull, CheckCircle2 } from 'lucide-react';
+import { UserPlus, Trash2, FileEdit, CheckCircle2 } from 'lucide-react';
 
 export default function ManageNirvachanData() {
   const [masters, setMasters] = useState({
@@ -64,9 +64,9 @@ export default function ManageNirvachanData() {
   };
 
   const tabs = [
-    { id: 'NEW_ADD', label: 'New Add', icon: UserPlus, color: 'text-emerald-600' },
-    { id: 'MARRIED_REMOVE', label: 'Married Remove', icon: HeartOff, color: 'text-amber-600' },
-    { id: 'DIE_REMOVE', label: 'Die Person Remove', icon: Skull, color: 'text-rose-600' },
+    { id: 'NEW_ADD', label: 'New Record (नया रिकॉर्ड)', icon: UserPlus, color: 'text-emerald-600' },
+    { id: 'MARRIED_REMOVE', label: 'Deletion (विलोपन)', icon: Trash2, color: 'text-rose-600' },
+    { id: 'DIE_REMOVE', label: 'Sanshodhan (संशोधन)', icon: FileEdit, color: 'text-amber-600' },
   ];
 
   return (

@@ -197,106 +197,60 @@ export default function ManageNirvachanData() {
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-600 mb-1">Voter Full Name *</label>
+            <label className="block text-xs font-medium text-slate-600 mb-1">निर्वाचक का नाम लिखें (Voter Name) *</label>
             <input
               type="text"
               required
               value={form.voterName}
               onChange={(e) => setForm({ ...form, voterName: e.target.value })}
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-orange-500"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-600 mb-1">EPIC / Voter ID</label>
-            <input
-              type="text"
-              value={form.epicNumber}
-              onChange={(e) => setForm({ ...form, epicNumber: e.target.value })}
-              placeholder="e.g. ABC1234567"
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-indigo-500"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-medium text-slate-600 mb-1">Relation Type</label>
-            <select
-              value={form.relationType}
-              onChange={(e) => setForm({ ...form, relationType: e.target.value })}
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-indigo-500"
-            >
-              <option value="Father">Father</option>
-              <option value="Husband">Husband</option>
-              <option value="Mother">Mother</option>
-              <option value="Other">Other</option>
-            </select>
-          </div>
-
-          <div>
-            <label className="block text-xs font-medium text-slate-600 mb-1">Relative Name</label>
+            <label className="block text-xs font-medium text-slate-600 mb-1">पिता/पति/माता का नाम लिखें (Relative Name)</label>
             <input
               type="text"
               value={form.relativeName}
               onChange={(e) => setForm({ ...form, relativeName: e.target.value })}
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-orange-500"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-600 mb-1">Age</label>
+            <label className="block text-xs font-medium text-slate-600 mb-1">मकान नं० लिखें (House No.)</label>
+            <input
+              type="text"
+              value={form.houseNumber}
+              onChange={(e) => setForm({ ...form, houseNumber: e.target.value })}
+              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-orange-500"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-medium text-slate-600 mb-1">आयु चुनें (Age)</label>
             <input
               type="number"
               min={18}
               max={120}
               value={form.age}
               onChange={(e) => setForm({ ...form, age: Number(e.target.value) })}
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-orange-500"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-600 mb-1">Gender</label>
+            <label className="block text-xs font-medium text-slate-600 mb-1">लिंग चुनें (Gender)</label>
             <select
               value={form.gender}
               onChange={(e) => setForm({ ...form, gender: e.target.value })}
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-orange-500"
             >
-              <option value="Male">Male</option>
-              <option value="Female">Female</option>
-              <option value="Other">Other</option>
+              <option value="Male">पु० (Male)</option>
+              <option value="Female">म० (Female)</option>
+              <option value="Other">अन्य (Other)</option>
             </select>
           </div>
-
-          <div>
-            <label className="block text-xs font-medium text-slate-600 mb-1">House Number</label>
-            <input
-              type="text"
-              value={form.houseNumber}
-              onChange={(e) => setForm({ ...form, houseNumber: e.target.value })}
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-indigo-500"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-medium text-slate-600 mb-1">Mobile Number</label>
-            <input
-              type="text"
-              value={form.mobile}
-              onChange={(e) => setForm({ ...form, mobile: e.target.value })}
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-indigo-500"
-            />
-          </div>
-        </div>
-
-        <div>
-          <label className="block text-xs font-medium text-slate-600 mb-1">Remarks / Reason</label>
-          <textarea
-            rows={2}
-            value={form.remarks}
-            onChange={(e) => setForm({ ...form, remarks: e.target.value })}
-            placeholder="Optional notes or reason for addition/removal"
-            className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-indigo-500"
-          />
         </div>
 
         <button

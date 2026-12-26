@@ -28,6 +28,7 @@ export default function PrintReport() {
     pollingBooth: '',
     ward: '',
     village: '',
+    actionType: '',
   });
 
   useEffect(() => {
@@ -195,6 +196,16 @@ export default function PrintReport() {
           >
             <option value="">सम्मिलित राजस्व ग्राम चुनें (All Villages)</option>
             {masters.villages.map((v) => <option key={v._id} value={v._id}>{v.name}</option>)}
+          </select>
+          <select
+            value={filters.actionType}
+            onChange={(e) => setFilters({ ...filters, actionType: e.target.value })}
+            className="px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none"
+          >
+            <option value="">प्रक्रिया चुनें (All Types)</option>
+            <option value="NEW_ADD">New Record (1-परिवर्धन)</option>
+            <option value="MARRIED_REMOVE">Deletion (3-अप०)</option>
+            <option value="DIE_REMOVE">Sanshodhan (2-संशोधन)</option>
           </select>
         </div>
 

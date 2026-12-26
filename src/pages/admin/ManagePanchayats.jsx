@@ -7,7 +7,7 @@ import Loader from '../../components/Loader';
 export default function ManagePanchayats() {
   const [panchayats, setPanchayats] = useState([]);
   const [districts, setDistricts] = useState([]);
-  const [form, setForm] = useState({ name: '', code: '', district: '' });
+  const [form, setForm] = useState({ name: '', code: '', district: '', signature: '' });
   const [editingId, setEditingId] = useState(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
@@ -38,7 +38,7 @@ export default function ManagePanchayats() {
       } else {
         await api.post('/admin/panchayats', form);
       }
-      setForm({ name: '', code: '', district: '' });
+      setForm({ name: '', code: '', district: '', signature: '' });
       setEditingId(null);
       load();
     } catch (err) {
@@ -46,9 +46,19 @@ export default function ManagePanchayats() {
     }
   };
 
+  const handleSignatureUpload = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      setForm((prev) => ({ ...prev, signature: reader.result }));
+    };
+    reader.readAsDataURL(file);
+  };
+
   const handleEdit = (p) => {
     setEditingId(p._id);
-    setForm({ name: p.name, code: p.code || '', district: p.district?._id || '' });
+    setForm({ name: p.name, code: p.code || '', district: p.district?._id || '', signature: p.signature || '' });
   };
 
   const handleDelete = async (id) => {
@@ -93,6 +103,24 @@ export default function ManagePanchayats() {
             onChange={(e) => setForm({ ...form, code: e.target.value })}
             className="px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-indigo-500"
           />
+          <div className="sm:col-span-3 flex flex-wrap items-center gap-4">
+            <div className="flex-1 min-w-[220px]">
+              <label className="block text-xs font-medium text-slate-600 mb-1">
+                तहसील हस्ताक्षर अपलोड करें (Upload Tahsil Signature)
+              </label>
+              <input
+                type="file"
+                accept="image/*"
+                onChange={handleSignatureUpload}
+                className="w-full px-3 py-1.5 border border-slate-300 rounded-lg text-sm file:mr-3 file:py-1 file:px-3 file:rounded-md file:border-0 file:bg-orange-50 file:text-orange-700 file:font-medium"
+              />
+            </div>
+            {form.signature && (
+              <div className="p-1.5 border border-slate-200 rounded-lg bg-slate-50">
+                <img src={form.signature} alt="Signature" className="h-10 object-contain" />
+              </div>
+            )}
+          </div>
         </div>
         <div className="flex gap-2">
           <button
@@ -107,7 +135,7 @@ export default function ManagePanchayats() {
               type="button"
               onClick={() => {
                 setEditingId(null);
-                setForm({ name: '', code: '', district: '' });
+                setForm({ name: '', code: '', district: '', signature: '' });
               }}
               className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium rounded-lg cursor-pointer"
             >
@@ -129,6 +157,7 @@ export default function ManagePanchayats() {
               <th className="px-4 py-3">तहसील (Tahsil Name)</th>
               <th className="px-4 py-3">Code</th>
               <th className="px-4 py-3">District</th>
+              <th className="px-4 py-3">Signature</th>
               <th className="px-4 py-3 text-right">Actions</th>
             </tr>
           </thead>
@@ -139,6 +168,13 @@ export default function ManagePanchayats() {
                 <td className="px-4 py-3 font-medium text-slate-800">{p.name}</td>
                 <td className="px-4 py-3 text-slate-600">{p.code || '-'}</td>
                 <td className="px-4 py-3 text-slate-600">{p.district?.name || '-'}</td>
+                <td className="px-4 py-3">
+                  {p.signature ? (
+                    <img src={p.signature} alt="Sign" className="h-8 object-contain" />
+                  ) : (
+                    <span className="text-xs text-slate-400">-</span>
+                  )}
+                </td>
                 <td className="px-4 py-3 text-right space-x-2">
                   <button onClick={() => handleEdit(p)} className="text-indigo-600 hover:text-indigo-800 cursor-pointer">
                     <Pencil className="w-4 h-4 inline" />

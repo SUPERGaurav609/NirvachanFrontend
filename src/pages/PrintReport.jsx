@@ -263,12 +263,12 @@ export default function PrintReport() {
         </div>
 
         {/* Official Header */}
-        <div className="border-b border-slate-400 p-3 text-xs relative z-10">
-          <div className="flex justify-between items-center font-bold text-sm border-b border-slate-300 pb-1.5 mb-2">
-            <span>पंचायत निर्वाचक नामावली हेतु वृहद पुनरीक्षण दावा आपत्ति में दर्ज परिवर्धन/संशोधन/अपमार्जन का विवरण</span>
-            <span className="text-xs font-normal">Page - 1</span>
+        <div className="border-b border-slate-400 print:border-black p-3 text-xs relative z-10">
+          <div className="flex justify-between items-center font-bold text-sm pb-1.5 mb-2">
+            <span className="w-16" />
+            <span className="text-center">पंचायत निर्वाचक नामावली (प्रथम अनुपूरक)</span>
+            <span className="text-xs font-normal w-16 text-right">Page - 1</span>
           </div>
-          <p className="text-center font-semibold mb-2">(वेंडर द्वारा प्रविष्ट मिलान हेतु सूची)</p>
           <div className="grid grid-cols-3 gap-y-1 gap-x-4 text-slate-800">
             <div><span className="font-semibold">1- जनपद :</span> {selectedDistrict}</div>
             <div><span className="font-semibold">2- विकास खण्ड :</span> {selectedBlock}</div>
@@ -284,55 +284,68 @@ export default function PrintReport() {
           <Loader text="Loading report..." />
         ) : (
           <table className="w-full text-xs text-left border-collapse relative z-10">
-            <thead className="bg-slate-100 text-slate-800 border-b border-slate-400">
+            <thead className="bg-slate-50 text-slate-900 border-b border-slate-400 print:border-black">
               <tr>
-                <th className="px-2 py-2 border-r border-slate-300">प्रक्रिया</th>
-                <th className="px-2 py-2 border-r border-slate-300">क्र०</th>
-                <th className="px-2 py-2 border-r border-slate-300">मतदाता क्र०</th>
-                <th className="px-2 py-2 border-r border-slate-300">मकान नं०</th>
-                <th className="px-2 py-2 border-r border-slate-300">नाम</th>
-                <th className="px-2 py-2 border-r border-slate-300">पिता/पति/माता का नाम</th>
-                <th className="px-2 py-2 border-r border-slate-300">लिंग</th>
-                <th className="px-2 py-2 border-r border-slate-300">आयु</th>
-                <th className="px-2 py-2 border-r border-slate-300">मोबाइल</th>
-                <th className="px-2 py-2">ईमेल</th>
+                <th className="px-2 py-1.5">क्र०सं०</th>
+                <th className="px-2 py-1.5">मकान नं०</th>
+                <th className="px-2 py-1.5">निर्वाचक का नाम</th>
+                <th className="px-2 py-1.5">पिता/पति/माता का नाम</th>
+                <th className="px-2 py-1.5">लिंग</th>
+                <th className="px-2 py-1.5 border-r border-slate-400 print:border-black">आयु</th>
+                <th className="px-2 py-1.5">क्र०सं०</th>
+                <th className="px-2 py-1.5">मकान नं०</th>
+                <th className="px-2 py-1.5">निर्वाचक का नाम</th>
+                <th className="px-2 py-1.5">पिता/पति/माता का नाम</th>
+                <th className="px-2 py-1.5">लिंग</th>
+                <th className="px-2 py-1.5">आयु</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-300">
+            <tbody>
               {[
-                { key: 'NEW_ADD', title: 'परिवर्धन (New Record)', label: '1-परिवर्धन' },
-                { key: 'DIE_REMOVE', title: 'संशोधन (Sanshodhan)', label: '2-संशोधन' },
-                { key: 'MARRIED_REMOVE', title: 'अपमार्जन (Deletion)', label: '3-अप०' },
+                { key: 'NEW_ADD', title: 'परिवर्धन' },
+                { key: 'DIE_REMOVE', title: 'संशोधन' },
+                { key: 'MARRIED_REMOVE', title: 'अपमार्जन' },
               ].map((sec) => {
                 const secRecords = records.filter((r) => r.actionType === sec.key);
+                const rows = [];
+                for (let i = 0; i < secRecords.length; i += 2) {
+                  rows.push([secRecords[i], secRecords[i + 1] || null, i]);
+                }
                 return (
                   <>
-                    <tr key={`${sec.key}-hdr`} className="bg-slate-100/80">
-                      <td colSpan={10} className="px-3 py-1.5 text-center font-bold text-slate-900 border-y border-slate-400">
+                    <tr key={`${sec.key}-hdr`}>
+                      <td colSpan={12} className="px-3 py-2 text-center font-bold text-slate-900">
                         {sec.title}
                       </td>
                     </tr>
                     {secRecords.length === 0 ? (
                       <tr key={`${sec.key}-empty`}>
-                        <td colSpan={10} className="px-4 py-3 text-center text-slate-500">
-                          कोई डेटा उपलब्ध नहीं है |
+                        <td colSpan={6} className="px-4 py-2 text-right text-slate-600 border-r border-slate-400 print:border-black">
+                          कोई डेटा उपलब्ध नहीं है
                         </td>
+                        <td colSpan={6} />
                       </tr>
                     ) : (
-                      secRecords.map((r, idx) => (
-                        <tr key={r._id} className="hover:bg-slate-50">
-                          <td className="px-2 py-1.5 border-r border-slate-300 font-medium">{sec.label}</td>
-                          <td className="px-2 py-1.5 border-r border-slate-300">{idx + 1}</td>
-                          <td className="px-2 py-1.5 border-r border-slate-300">{r.epicNumber || '-'}</td>
-                          <td className="px-2 py-1.5 border-r border-slate-300">{r.houseNumber || '-'}</td>
-                          <td className="px-2 py-1.5 border-r border-slate-300 font-medium text-slate-900">{r.voterName}</td>
-                          <td className="px-2 py-1.5 border-r border-slate-300">{r.relativeName || '-'}</td>
-                          <td className="px-2 py-1.5 border-r border-slate-300">
-                            {r.gender === 'Male' ? 'पु' : r.gender === 'Female' ? 'म' : 'अ'}
-                          </td>
-                          <td className="px-2 py-1.5 border-r border-slate-300">{r.age}</td>
-                          <td className="px-2 py-1.5 border-r border-slate-300">{r.mobile || ''}</td>
-                          <td className="px-2 py-1.5"></td>
+                      rows.map(([left, right, baseIdx]) => (
+                        <tr key={left._id}>
+                          <td className="px-2 py-1">{baseIdx + 1}</td>
+                          <td className="px-2 py-1">{left.houseNumber || '-'}</td>
+                          <td className="px-2 py-1 font-medium text-slate-900">{left.voterName}</td>
+                          <td className="px-2 py-1">{left.relativeName || '-'}</td>
+                          <td className="px-2 py-1">{left.gender === 'Male' ? 'पु' : left.gender === 'Female' ? 'म' : 'अ'}</td>
+                          <td className="px-2 py-1 border-r border-slate-400 print:border-black">{left.age}</td>
+                          {right ? (
+                            <>
+                              <td className="px-2 py-1">{baseIdx + 2}</td>
+                              <td className="px-2 py-1">{right.houseNumber || '-'}</td>
+                              <td className="px-2 py-1 font-medium text-slate-900">{right.voterName}</td>
+                              <td className="px-2 py-1">{right.relativeName || '-'}</td>
+                              <td className="px-2 py-1">{right.gender === 'Male' ? 'पु' : right.gender === 'Female' ? 'म' : 'अ'}</td>
+                              <td className="px-2 py-1">{right.age}</td>
+                            </>
+                          ) : (
+                            <td colSpan={6} />
+                          )}
                         </tr>
                       ))
                     )}

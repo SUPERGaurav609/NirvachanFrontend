@@ -135,11 +135,23 @@ export default function PrintReport() {
           {isAdmin && (
             <select
               value={filters.district}
-              onChange={(e) => setFilters({ ...filters, district: e.target.value })}
+              onChange={(e) => setFilters({ ...filters, district: e.target.value, panchayat: '', block: '' })}
               className="px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none"
             >
               <option value="">जिला चुनें (All Districts)</option>
               {masters.districts.map((d) => <option key={d._id} value={d._id}>{d.name}</option>)}
+            </select>
+          )}
+          {isAdmin && (
+            <select
+              value={filters.panchayat}
+              onChange={(e) => setFilters({ ...filters, panchayat: e.target.value, block: '' })}
+              className="px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none"
+            >
+              <option value="">तहसील चुनें (All Tahsils)</option>
+              {masters.panchayats
+                .filter((p) => !filters.district || p.district?._id === filters.district || p.district === filters.district)
+                .map((p) => <option key={p._id} value={p._id}>{p.name}</option>)}
             </select>
           )}
           <select
@@ -148,18 +160,10 @@ export default function PrintReport() {
             className="px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none"
           >
             <option value="">विकास खण्ड चुनें (All Blocks)</option>
-            {masters.blocks.map((b) => <option key={b._id} value={b._id}>{b.name}</option>)}
+            {masters.blocks
+              .filter((b) => !filters.panchayat || b.panchayat?._id === filters.panchayat || b.panchayat === filters.panchayat)
+              .map((b) => <option key={b._id} value={b._id}>{b.name}</option>)}
           </select>
-          {isAdmin && (
-            <select
-              value={filters.panchayat}
-              onChange={(e) => setFilters({ ...filters, panchayat: e.target.value })}
-              className="px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none"
-            >
-              <option value="">तहसील चुनें (All Tahsils)</option>
-              {masters.panchayats.map((p) => <option key={p._id} value={p._id}>{p.name}</option>)}
-            </select>
-          )}
           <select
             value={filters.pollingCenter}
             onChange={(e) => setFilters({ ...filters, pollingCenter: e.target.value })}

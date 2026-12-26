@@ -38,8 +38,12 @@ export default function ManagePollingCenters() {
     load();
   }, []);
 
-  const filteredBlocks = form.district ? blocks.filter((b) => b.district?._id === form.district) : blocks;
   const filteredPanchayats = form.district ? panchayats.filter((p) => p.district?._id === form.district) : panchayats;
+  const filteredBlocks = form.panchayat
+    ? blocks.filter((b) => b.panchayat?._id === form.panchayat)
+    : form.district
+    ? blocks.filter((b) => b.district?._id === form.district)
+    : blocks;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -95,21 +99,21 @@ export default function ManagePollingCenters() {
             {districts.map((d) => <option key={d._id} value={d._id}>{d.name}</option>)}
           </select>
           <select
+            required
+            value={form.panchayat}
+            onChange={(e) => setForm({ ...form, panchayat: e.target.value, block: '' })}
+            className="px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none"
+          >
+            <option value="">तहसील चुनें *</option>
+            {filteredPanchayats.map((p) => <option key={p._id} value={p._id}>{p.name}</option>)}
+          </select>
+          <select
             value={form.block}
             onChange={(e) => setForm({ ...form, block: e.target.value })}
             className="px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none"
           >
             <option value="">विकास खण्ड चुनें</option>
             {filteredBlocks.map((b) => <option key={b._id} value={b._id}>{b.name}</option>)}
-          </select>
-          <select
-            required
-            value={form.panchayat}
-            onChange={(e) => setForm({ ...form, panchayat: e.target.value })}
-            className="px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none"
-          >
-            <option value="">ग्राम पंचायत चुनें *</option>
-            {filteredPanchayats.map((p) => <option key={p._id} value={p._id}>{p.name}</option>)}
           </select>
           <input
             type="text"

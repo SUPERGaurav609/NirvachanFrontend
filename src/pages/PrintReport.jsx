@@ -13,6 +13,7 @@ export default function PrintReport() {
   const [masters, setMasters] = useState({
     districts: [],
     blocks: [],
+    gramPanchayats: [],
     panchayats: [],
     pollingCenters: [],
     pollingBooths: [],
@@ -23,6 +24,7 @@ export default function PrintReport() {
   const [filters, setFilters] = useState({
     district: '',
     block: '',
+    gramPanchayat: '',
     panchayat: '',
     pollingCenter: '',
     pollingBooth: '',
@@ -34,9 +36,10 @@ export default function PrintReport() {
   useEffect(() => {
     const loadMasters = async () => {
       if (isAdmin) {
-        const [d, b, p, pc, pb, w, v] = await Promise.all([
+        const [d, b, g, p, pc, pb, w, v] = await Promise.all([
           api.get('/admin/districts'),
           api.get('/admin/blocks'),
+          api.get('/admin/gram-panchayats'),
           api.get('/admin/panchayats'),
           api.get('/admin/polling-centers'),
           api.get('/admin/polling-booths'),
@@ -46,6 +49,7 @@ export default function PrintReport() {
         setMasters({
           districts: d.data,
           blocks: b.data,
+          gramPanchayats: g.data,
           panchayats: p.data,
           pollingCenters: pc.data,
           pollingBooths: pb.data,
@@ -57,6 +61,7 @@ export default function PrintReport() {
         setMasters({
           districts: user?.district ? [user.district] : [],
           blocks: res.data.blocks,
+          gramPanchayats: res.data.gramPanchayats || [],
           panchayats: user?.panchayat ? [user.panchayat] : [],
           pollingCenters: res.data.pollingCenters,
           pollingBooths: res.data.pollingBooths,
@@ -157,13 +162,23 @@ export default function PrintReport() {
           )}
           <select
             value={filters.block}
-            onChange={(e) => setFilters({ ...filters, block: e.target.value })}
+            onChange={(e) => setFilters({ ...filters, block: e.target.value, gramPanchayat: '', village: '' })}
             className="px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none"
           >
             <option value="">विकास खण्ड चुनें (All Blocks)</option>
             {masters.blocks
               .filter((b) => !filters.panchayat || b.panchayat?._id === filters.panchayat || b.panchayat === filters.panchayat)
               .map((b) => <option key={b._id} value={b._id}>{b.name}</option>)}
+          </select>
+          <select
+            value={filters.gramPanchayat}
+            onChange={(e) => setFilters({ ...filters, gramPanchayat: e.target.value, village: '' })}
+            className="px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none"
+          >
+            <option value="">ग्राम पंचायत चुनें (All Gram Panchayats)</option>
+            {masters.gramPanchayats
+              .filter((g) => !filters.block || g.block?._id === filters.block || g.block === filters.block)
+              .map((g) => <option key={g._id} value={g._id}>{g.name}</option>)}
           </select>
           <select
             value={filters.pollingCenter}

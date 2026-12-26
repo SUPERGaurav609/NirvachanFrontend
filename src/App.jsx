@@ -8,6 +8,7 @@ import ChangePassword from './pages/ChangePassword';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import ManageDistricts from './pages/admin/ManageDistricts';
 import ManageBlocks from './pages/admin/ManageBlocks';
+import ManageGramPanchayats from './pages/admin/ManageGramPanchayats';
 import ManagePanchayats from './pages/admin/ManagePanchayats';
 import ManagePollingCenters from './pages/admin/ManagePollingCenters';
 import ManagePollingBooths from './pages/admin/ManagePollingBooths';
@@ -49,6 +50,7 @@ export default function App() {
           <Route path="/admin" element={<ProtectedRoute role="admin"><AdminDashboard /></ProtectedRoute>} />
           <Route path="/admin/districts" element={<ProtectedRoute role="admin"><ManageDistricts /></ProtectedRoute>} />
           <Route path="/admin/blocks" element={<ProtectedRoute role="admin"><ManageBlocks /></ProtectedRoute>} />
+          <Route path="/admin/gram-panchayats" element={<ProtectedRoute role="admin"><ManageGramPanchayats /></ProtectedRoute>} />
           <Route path="/admin/panchayats" element={<ProtectedRoute role="admin"><ManagePanchayats /></ProtectedRoute>} />
           <Route path="/admin/polling-centers" element={<ProtectedRoute role="admin"><ManagePollingCenters /></ProtectedRoute>} />
           <Route path="/admin/polling-booths" element={<ProtectedRoute role="admin"><ManagePollingBooths /></ProtectedRoute>} />

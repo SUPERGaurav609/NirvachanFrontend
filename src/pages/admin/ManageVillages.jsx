@@ -8,7 +8,9 @@ export default function ManageVillages() {
   const [villages, setVillages] = useState([]);
   const [districts, setDistricts] = useState([]);
   const [panchayats, setPanchayats] = useState([]);
-  const [form, setForm] = useState({ name: '', code: '', district: '', panchayat: '' });
+  const [blocks, setBlocks] = useState([]);
+  const [gramPanchayats, setGramPanchayats] = useState([]);
+  const [form, setForm] = useState({ name: '', code: '', district: '', panchayat: '', block: '', gramPanchayat: '' });
   const [editingId, setEditingId] = useState(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
@@ -18,14 +20,18 @@ export default function ManageVillages() {
   const load = async () => {
     setLoading(true);
     try {
-      const [vRes, dRes, pRes] = await Promise.all([
+      const [vRes, dRes, pRes, bRes, gRes] = await Promise.all([
         api.get('/admin/villages'),
         api.get('/admin/districts'),
         api.get('/admin/panchayats'),
+        api.get('/admin/blocks'),
+        api.get('/admin/gram-panchayats'),
       ]);
       setVillages(vRes.data);
       setDistricts(dRes.data);
       setPanchayats(pRes.data);
+      setBlocks(bRes.data);
+      setGramPanchayats(gRes.data);
     } finally {
       setLoading(false);
     }
@@ -38,6 +44,14 @@ export default function ManageVillages() {
   const filteredPanchayats = form.district
     ? panchayats.filter((p) => p.district?._id === form.district)
     : panchayats;
+  const filteredBlocks = form.panchayat
+    ? blocks.filter((b) => b.panchayat?._id === form.panchayat)
+    : form.district
+    ? blocks.filter((b) => b.district?._id === form.district)
+    : blocks;
+  const filteredGPs = form.block
+    ? gramPanchayats.filter((g) => g.block?._id === form.block)
+    : gramPanchayats;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -48,7 +62,7 @@ export default function ManageVillages() {
       } else {
         await api.post('/admin/villages', form);
       }
-      setForm({ name: '', code: '', district: '', panchayat: '' });
+      setForm({ name: '', code: '', district: '', panchayat: '', block: '', gramPanchayat: '' });
       setEditingId(null);
       load();
     } catch (err) {
@@ -63,6 +77,8 @@ export default function ManageVillages() {
       code: v.code || '',
       district: v.district?._id || '',
       panchayat: v.panchayat?._id || '',
+      block: v.block?._id || '',
+      gramPanchayat: v.gramPanchayat?._id || '',
     });
   };
 
@@ -79,14 +95,14 @@ export default function ManageVillages() {
       <form onSubmit={handleSubmit} className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4">
         <h2 className="font-semibold text-slate-700 text-sm">{editingId ? 'Edit Village' : 'Add New Village'}</h2>
         {error && <p className="text-sm text-rose-600">{error}</p>}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <select
             required
             value={form.district}
-            onChange={(e) => setForm({ ...form, district: e.target.value, panchayat: '' })}
+            onChange={(e) => setForm({ ...form, district: e.target.value, panchayat: '', block: '', gramPanchayat: '' })}
             className="px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-indigo-500"
           >
-            <option value="">Select District *</option>
+            <option value="">जिला चुनें (Select District) *</option>
             {districts.map((d) => (
               <option key={d._id} value={d._id}>
                 {d.name}
@@ -96,13 +112,37 @@ export default function ManageVillages() {
           <select
             required
             value={form.panchayat}
-            onChange={(e) => setForm({ ...form, panchayat: e.target.value })}
+            onChange={(e) => setForm({ ...form, panchayat: e.target.value, block: '', gramPanchayat: '' })}
             className="px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-indigo-500"
           >
-            <option value="">Select Panchayat *</option>
+            <option value="">तहसील चुनें (Select Tahsil) *</option>
             {filteredPanchayats.map((p) => (
               <option key={p._id} value={p._id}>
                 {p.name}
+              </option>
+            ))}
+          </select>
+          <select
+            value={form.block}
+            onChange={(e) => setForm({ ...form, block: e.target.value, gramPanchayat: '' })}
+            className="px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-indigo-500"
+          >
+            <option value="">विकास खण्ड चुनें (Select Block)</option>
+            {filteredBlocks.map((b) => (
+              <option key={b._id} value={b._id}>
+                {b.name}
+              </option>
+            ))}
+          </select>
+          <select
+            value={form.gramPanchayat}
+            onChange={(e) => setForm({ ...form, gramPanchayat: e.target.value })}
+            className="px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-indigo-500"
+          >
+            <option value="">ग्राम पंचायत चुनें (Select Gram Panchayat)</option>
+            {filteredGPs.map((g) => (
+              <option key={g._id} value={g._id}>
+                {g.name}
               </option>
             ))}
           </select>
@@ -135,7 +175,7 @@ export default function ManageVillages() {
               type="button"
               onClick={() => {
                 setEditingId(null);
-                setForm({ name: '', code: '', district: '', panchayat: '' });
+                setForm({ name: '', code: '', district: '', panchayat: '', block: '', gramPanchayat: '' });
               }}
               className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium rounded-lg cursor-pointer"
             >
@@ -156,8 +196,8 @@ export default function ManageVillages() {
               <th className="px-4 py-3 w-16">S.No.</th>
               <th className="px-4 py-3">Village Name</th>
               <th className="px-4 py-3">Code</th>
-              <th className="px-4 py-3">Panchayat</th>
-              <th className="px-4 py-3">District</th>
+              <th className="px-4 py-3">Gram Panchayat</th>
+              <th className="px-4 py-3">Tahsil / District</th>
               <th className="px-4 py-3 text-right">Actions</th>
             </tr>
           </thead>
@@ -167,8 +207,8 @@ export default function ManageVillages() {
                 <td className="px-4 py-3 text-slate-500">{(page - 1) * pageSize + idx + 1}</td>
                 <td className="px-4 py-3 font-medium text-slate-800">{v.name}</td>
                 <td className="px-4 py-3 text-slate-600">{v.code || '-'}</td>
-                <td className="px-4 py-3 text-slate-600">{v.panchayat?.name || '-'}</td>
-                <td className="px-4 py-3 text-slate-600">{v.district?.name || '-'}</td>
+                <td className="px-4 py-3 text-slate-600">{v.gramPanchayat?.name || '-'}</td>
+                <td className="px-4 py-3 text-slate-600">{v.panchayat?.name || '-'} / {v.district?.name || '-'}</td>
                 <td className="px-4 py-3 text-right space-x-2">
                   <button onClick={() => handleEdit(v)} className="text-indigo-600 hover:text-indigo-800 cursor-pointer">
                     <Pencil className="w-4 h-4 inline" />

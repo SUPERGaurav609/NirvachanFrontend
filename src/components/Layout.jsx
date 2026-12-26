@@ -36,6 +36,7 @@ export default function Layout({ children }) {
     { to: '/admin/districts', label: 'जिला (Distt)', icon: MapPin },
     { to: '/admin/panchayats', label: 'तहसील (Tahsil)', icon: Building2 },
     { to: '/admin/blocks', label: 'विकास खण्ड (Block)', icon: Landmark },
+    { to: '/admin/gram-panchayats', label: 'ग्राम पंचायत (Gram Panchayat)', icon: Building2 },
     { to: '/admin/polling-centers', label: 'मतदान केन्द्र (Center)', icon: Vote },
     { to: '/admin/polling-booths', label: 'मतदान स्थल (Booth)', icon: MapPinned },
     { to: '/admin/wards', label: 'वार्ड नं० (Ward)', icon: Hash },

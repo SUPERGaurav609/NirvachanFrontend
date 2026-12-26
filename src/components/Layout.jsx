@@ -34,8 +34,8 @@ export default function Layout({ children }) {
   const adminLinks = [
     { to: '/admin', label: 'डैशबोर्ड (Dashboard)', icon: LayoutDashboard, end: true },
     { to: '/admin/districts', label: 'जिला (Distt)', icon: MapPin },
-    { to: '/admin/blocks', label: 'विकास खण्ड (Block)', icon: Landmark },
     { to: '/admin/panchayats', label: 'तहसील (Tahsil)', icon: Building2 },
+    { to: '/admin/blocks', label: 'विकास खण्ड (Block)', icon: Landmark },
     { to: '/admin/polling-centers', label: 'मतदान केन्द्र (Center)', icon: Vote },
     { to: '/admin/polling-booths', label: 'मतदान स्थल (Booth)', icon: MapPinned },
     { to: '/admin/wards', label: 'वार्ड नं० (Ward)', icon: Hash },

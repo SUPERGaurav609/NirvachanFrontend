@@ -7,7 +7,8 @@ import Loader from '../../components/Loader';
 export default function ManageBlocks() {
   const [blocks, setBlocks] = useState([]);
   const [districts, setDistricts] = useState([]);
-  const [form, setForm] = useState({ name: '', code: '', district: '' });
+  const [panchayats, setPanchayats] = useState([]);
+  const [form, setForm] = useState({ name: '', code: '', district: '', panchayat: '' });
   const [editingId, setEditingId] = useState(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
@@ -17,9 +18,14 @@ export default function ManageBlocks() {
   const load = async () => {
     setLoading(true);
     try {
-      const [bRes, dRes] = await Promise.all([api.get('/admin/blocks'), api.get('/admin/districts')]);
+      const [bRes, dRes, pRes] = await Promise.all([
+        api.get('/admin/blocks'),
+        api.get('/admin/districts'),
+        api.get('/admin/panchayats'),
+      ]);
       setBlocks(bRes.data);
       setDistricts(dRes.data);
+      setPanchayats(pRes.data);
     } finally {
       setLoading(false);
     }
@@ -28,6 +34,8 @@ export default function ManageBlocks() {
   useEffect(() => {
     load();
   }, []);
+
+  const filteredPanchayats = form.district ? panchayats.filter((p) => p.district?._id === form.district) : panchayats;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -38,7 +46,7 @@ export default function ManageBlocks() {
       } else {
         await api.post('/admin/blocks', form);
       }
-      setForm({ name: '', code: '', district: '' });
+      setForm({ name: '', code: '', district: '', panchayat: '' });
       setEditingId(null);
       load();
     } catch (err) {
@@ -48,7 +56,7 @@ export default function ManageBlocks() {
 
   const handleEdit = (b) => {
     setEditingId(b._id);
-    setForm({ name: b.name, code: b.code || '', district: b.district?._id || '' });
+    setForm({ name: b.name, code: b.code || '', district: b.district?._id || '', panchayat: b.panchayat?._id || '' });
   };
 
   const handleDelete = async (id) => {
@@ -66,16 +74,27 @@ export default function ManageBlocks() {
           {editingId ? 'विकास खण्ड संपादित करें (Edit Block)' : 'नया विकास खण्ड जोड़ें (Add New Block)'}
         </h2>
         {error && <p className="text-sm text-rose-600">{error}</p>}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <select
             required
             value={form.district}
-            onChange={(e) => setForm({ ...form, district: e.target.value })}
+            onChange={(e) => setForm({ ...form, district: e.target.value, panchayat: '' })}
             className="px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-orange-500"
           >
             <option value="">जिला चुनें (Select District) *</option>
             {districts.map((d) => (
               <option key={d._id} value={d._id}>{d.name}</option>
+            ))}
+          </select>
+          <select
+            required
+            value={form.panchayat}
+            onChange={(e) => setForm({ ...form, panchayat: e.target.value })}
+            className="px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-orange-500"
+          >
+            <option value="">तहसील चुनें (Select Tahsil) *</option>
+            {filteredPanchayats.map((p) => (
+              <option key={p._id} value={p._id}>{p.name}</option>
             ))}
           </select>
           <input
@@ -125,6 +144,7 @@ export default function ManageBlocks() {
                   <th className="px-4 py-3 w-16">क्र०</th>
                   <th className="px-4 py-3">विकास खण्ड (Block)</th>
                   <th className="px-4 py-3">कोड</th>
+                  <th className="px-4 py-3">तहसील (Tahsil)</th>
                   <th className="px-4 py-3">जिला (District)</th>
                   <th className="px-4 py-3 text-right">Actions</th>
                 </tr>
@@ -135,6 +155,7 @@ export default function ManageBlocks() {
                     <td className="px-4 py-3 text-slate-500">{(page - 1) * pageSize + idx + 1}</td>
                     <td className="px-4 py-3 font-medium text-slate-800">{b.name}</td>
                     <td className="px-4 py-3 text-slate-600">{b.code || '-'}</td>
+                    <td className="px-4 py-3 text-slate-600">{b.panchayat?.name || '-'}</td>
                     <td className="px-4 py-3 text-slate-600">{b.district?.name || '-'}</td>
                     <td className="px-4 py-3 text-right space-x-2">
                       <button onClick={() => handleEdit(b)} className="text-indigo-600 hover:text-indigo-800 cursor-pointer">

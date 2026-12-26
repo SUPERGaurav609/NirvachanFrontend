@@ -82,7 +82,9 @@ export default function PrintReport() {
       });
       const endpoint = isAdmin ? '/admin/nirvachan-data' : '/panchayat/nirvachan-data';
       const res = await api.get(`${endpoint}?${params.toString()}`);
-      setRecords(res.data);
+      const order = { NEW_ADD: 1, DIE_REMOVE: 2, MARRIED_REMOVE: 3 };
+      const sorted = [...res.data].sort((a, b) => (order[a.actionType] || 99) - (order[b.actionType] || 99));
+      setRecords(sorted);
     } finally {
       setLoading(false);
     }

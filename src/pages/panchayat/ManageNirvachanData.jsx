@@ -5,6 +5,7 @@ import { UserPlus, Trash2, FileEdit, CheckCircle2 } from 'lucide-react';
 export default function ManageNirvachanData() {
   const [masters, setMasters] = useState({
     blocks: [],
+    gramPanchayats: [],
     pollingCenters: [],
     pollingBooths: [],
     wards: [],
@@ -21,6 +22,7 @@ export default function ManageNirvachanData() {
     houseNumber: '',
     mobile: '',
     block: '',
+    gramPanchayat: '',
     pollingCenter: '',
     pollingBooth: '',
     ward: '',
@@ -117,13 +119,29 @@ export default function ManageNirvachanData() {
             <label className="block text-xs font-medium text-slate-600 mb-1">विकास खण्ड (Block)</label>
             <select
               value={form.block}
-              onChange={(e) => setForm({ ...form, block: e.target.value })}
+              onChange={(e) => setForm({ ...form, block: e.target.value, gramPanchayat: '', village: '' })}
               className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-orange-500"
             >
               <option value="">विकास खण्ड चुनें</option>
               {masters.blocks.map((b) => (
                 <option key={b._id} value={b._id}>{b.name}</option>
               ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-xs font-medium text-slate-600 mb-1">ग्राम पंचायत (Gram Panchayat)</label>
+            <select
+              value={form.gramPanchayat}
+              onChange={(e) => setForm({ ...form, gramPanchayat: e.target.value, village: '' })}
+              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-orange-500"
+            >
+              <option value="">ग्राम पंचायत चुनें</option>
+              {(masters.gramPanchayats || [])
+                .filter((g) => !form.block || g.block === form.block || g.block?._id === form.block)
+                .map((g) => (
+                  <option key={g._id} value={g._id}>{g.name}</option>
+                ))}
             </select>
           </div>
 
@@ -258,7 +276,9 @@ export default function ManageNirvachanData() {
           disabled={submitting}
           className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-lg cursor-pointer"
         >
-          {submitting ? 'Submitting...' : `Submit ${actionType.replace('_', ' ')}`}
+          {submitting
+            ? 'Submitting...'
+            : `Submit ${actionType === 'NEW_ADD' ? 'New Record' : actionType === 'MARRIED_REMOVE' ? 'Deletion' : 'Sanshodhan'}`}
         </button>
       </form>
     </div>

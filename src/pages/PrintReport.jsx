@@ -256,8 +256,8 @@ export default function PrintReport() {
       <div className="bg-white rounded-xl border border-slate-400 shadow-sm overflow-x-auto relative print:border print:border-black print:rounded-none print:shadow-none print:min-h-[96vh] flex flex-col justify-between">
         <div>
         {/* Watermark */}
-        <div className="pointer-events-none fixed inset-0 hidden print:flex items-center justify-center opacity-10 z-0">
-          <img src="/eci-logo.jpg" alt="Watermark" className="w-96 h-96 object-contain" />
+        <div className="pointer-events-none fixed inset-0 hidden print:flex items-center justify-center z-0">
+          <img src="/sec-watermark.png" alt="Watermark" className="w-[460px] h-[460px] object-contain opacity-90" />
         </div>
 
         {/* Official Header */}

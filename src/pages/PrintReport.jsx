@@ -264,7 +264,7 @@ export default function PrintReport() {
 
         {loading ? (
           <Loader text="Loading report..." />
-        ) : (
+        ) : isAdmin ? (
           <table className="w-full text-xs text-left border-collapse relative z-10">
             <thead className="bg-slate-50 text-slate-900 border-b border-slate-400 print:border-black">
               <tr className="bg-white border-b border-slate-400 print:border-black">
@@ -352,6 +352,68 @@ export default function PrintReport() {
                   </>
                 );
               })}
+            </tbody>
+          </table>
+        ) : (
+          <table className="w-full text-xs text-left border-collapse relative z-10">
+            <thead className="bg-slate-100 text-slate-800 border-b border-slate-400 print:border-black">
+              <tr className="bg-white border-b border-slate-400 print:border-black">
+                <th colSpan={10} className="p-3 font-normal text-left">
+                  <div className="flex justify-between items-center font-bold text-sm border-b border-slate-300 pb-1.5 mb-2">
+                    <span>पंचायत निर्वाचक नामावली हेतु वृहद पुनरीक्षण दावा आपत्ति में दर्ज परिवर्धन/संशोधन/अपमार्जन का विवरण</span>
+                    <span className="text-xs font-normal">Page - 1</span>
+                  </div>
+                  <p className="text-center font-semibold mb-2">(वेंडर द्वारा प्रविष्ट मिलान हेतु सूची)</p>
+                  <div className="grid grid-cols-3 gap-y-1 gap-x-4 text-slate-800">
+                    <div><span className="font-semibold">1- जनपद :</span> {selectedDistrict}</div>
+                    <div><span className="font-semibold">2- विकास खण्ड :</span> {selectedBlock}</div>
+                    <div><span className="font-semibold">3- तहसील :</span> {selectedTahsil}</div>
+                    <div className="col-span-2"><span className="font-semibold">4- मतदान केन्द्र :</span> {selectedCenter}</div>
+                    <div><span className="font-semibold">5- वार्ड संख्या :</span> {selectedWard}</div>
+                    <div className="col-span-3"><span className="font-semibold">6- मतदान स्थल :</span> {selectedBooth}</div>
+                    <div className="col-span-3"><span className="font-semibold">7- सम्मिलित राजस्व ग्राम :</span> {selectedVillage}</div>
+                  </div>
+                </th>
+              </tr>
+              <tr>
+                <th className="px-2 py-2 border-r border-slate-300">प्रक्रिया</th>
+                <th className="px-2 py-2 border-r border-slate-300">क्र०</th>
+                <th className="px-2 py-2 border-r border-slate-300">मतदाता क्र०</th>
+                <th className="px-2 py-2 border-r border-slate-300">मकान नं०</th>
+                <th className="px-2 py-2 border-r border-slate-300">नाम</th>
+                <th className="px-2 py-2 border-r border-slate-300">पिता/पति/माता का नाम</th>
+                <th className="px-2 py-2 border-r border-slate-300">लिंग</th>
+                <th className="px-2 py-2 border-r border-slate-300">आयु</th>
+                <th className="px-2 py-2 border-r border-slate-300">मोबाइल</th>
+                <th className="px-2 py-2">ईमेल</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-300">
+              {records.length === 0 && (
+                <tr>
+                  <td colSpan={10} className="px-4 py-8 text-center text-slate-500">
+                    चुनी गई प्रक्रिया में वार्ड/मतदान स्थल में कोई डाटा उपलब्ध नहीं है |
+                  </td>
+                </tr>
+              )}
+              {records.map((r, idx) => (
+                <tr key={r._id} className="hover:bg-slate-50">
+                  <td className="px-2 py-1.5 border-r border-slate-300 font-medium">
+                    {r.actionType === 'NEW_ADD' ? '1-परिवर्धन' : r.actionType === 'MARRIED_REMOVE' ? '3-अप०' : '2-संशोधन'}
+                  </td>
+                  <td className="px-2 py-1.5 border-r border-slate-300">{idx + 1}</td>
+                  <td className="px-2 py-1.5 border-r border-slate-300">{r.epicNumber || '-'}</td>
+                  <td className="px-2 py-1.5 border-r border-slate-300">{r.houseNumber || '-'}</td>
+                  <td className="px-2 py-1.5 border-r border-slate-300 font-medium text-slate-900">{r.voterName}</td>
+                  <td className="px-2 py-1.5 border-r border-slate-300">{r.relativeName || '-'}</td>
+                  <td className="px-2 py-1.5 border-r border-slate-300">
+                    {r.gender === 'Male' ? 'पु' : r.gender === 'Female' ? 'म' : 'अ'}
+                  </td>
+                  <td className="px-2 py-1.5 border-r border-slate-300">{r.age}</td>
+                  <td className="px-2 py-1.5 border-r border-slate-300">{r.mobile || ''}</td>
+                  <td className="px-2 py-1.5"></td>
+                </tr>
+              ))}
             </tbody>
           </table>
         )}

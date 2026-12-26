@@ -353,6 +353,27 @@ export default function PrintReport() {
                 );
               })}
             </tbody>
+            <tfoot>
+              <tr className="border-t border-slate-400 print:border-black bg-white">
+                <td colSpan={12} className="px-4 py-3">
+                  <div className="flex items-end justify-between text-xs">
+                    <div className="text-slate-700 font-medium">1 जनवरी को आयु</div>
+                    <div className="text-center">
+                      {user?.signature && (
+                        <img
+                          src={user.signature}
+                          alt="Officer Signature"
+                          className="h-12 mx-auto mb-1 object-contain"
+                        />
+                      )}
+                      <p className="font-semibold text-slate-800">
+                        निर्वाचक रजिस्ट्रीकरण अधिकारी / सहायक निर्वाचक रजिस्ट्रीकरण अधिकारी
+                      </p>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            </tfoot>
           </table>
         ) : (
           <table className="w-full text-xs text-left border-collapse relative z-10">
@@ -415,25 +436,29 @@ export default function PrintReport() {
                 </tr>
               ))}
             </tbody>
+            <tfoot>
+              <tr className="border-t border-slate-400 print:border-black bg-white">
+                <td colSpan={10} className="px-4 py-3">
+                  <div className="flex items-end justify-between text-xs">
+                    <div className="text-slate-700 font-medium">1 जनवरी को आयु</div>
+                    <div className="text-center">
+                      {user?.signature && (
+                        <img
+                          src={user.signature}
+                          alt="Officer Signature"
+                          className="h-12 mx-auto mb-1 object-contain"
+                        />
+                      )}
+                      <p className="font-semibold text-slate-800">
+                        निर्वाचक रजिस्ट्रीकरण अधिकारी / सहायक निर्वाचक रजिस्ट्रीकरण अधिकारी
+                      </p>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            </tfoot>
           </table>
         )}
-
-        {/* Official Footer with Signature */}
-        </div>
-        <div className="border-t border-slate-400 print:border-black px-4 py-3 flex items-end justify-between text-xs relative z-10 mt-auto">
-          <div className="text-slate-700 font-medium">1 जनवरी को आयु</div>
-          <div className="text-center">
-            {user?.signature && (
-              <img
-                src={user.signature}
-                alt="Officer Signature"
-                className="h-12 mx-auto mb-1 object-contain"
-              />
-            )}
-            <p className="font-semibold text-slate-800">
-              निर्वाचक रजिस्ट्रीकरण अधिकारी / सहायक निर्वाचक रजिस्ट्रीकरण अधिकारी
-            </p>
-          </div>
         </div>
       </div>
     </div>

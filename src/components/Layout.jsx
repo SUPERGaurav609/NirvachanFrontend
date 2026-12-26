@@ -65,7 +65,7 @@ export default function Layout({ children }) {
   };
 
   return (
-    <div className="min-h-screen flex bg-gradient-to-br from-orange-50/60 via-sky-50/40 to-emerald-50/60">
+    <div className="min-h-screen flex bg-gradient-to-br from-orange-50/60 via-sky-50/40 to-emerald-50/60 print:bg-white print:block">
       {/* Mobile overlay */}
       {sidebarOpen && (
         <div
@@ -76,7 +76,7 @@ export default function Layout({ children }) {
 
       {/* Sidebar */}
       <aside
-        className={`fixed lg:static inset-y-0 left-0 z-40 w-64 bg-white border-r border-orange-100 text-slate-800 flex flex-col transition-transform duration-200 ${
+        className={`fixed lg:static inset-y-0 left-0 z-40 w-64 bg-white border-r border-orange-100 text-slate-800 flex flex-col transition-transform duration-200 print:hidden ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
@@ -139,7 +139,7 @@ export default function Layout({ children }) {
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="h-16 bg-white border-b border-slate-200 px-4 lg:px-6 flex items-center justify-between sticky top-0 z-20">
+        <header className="h-16 bg-white border-b border-slate-200 px-4 lg:px-6 flex items-center justify-between sticky top-0 z-20 print:hidden">
           <div className="flex items-center gap-3">
             <button
               className="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100"
@@ -165,7 +165,7 @@ export default function Layout({ children }) {
           </div>
         </header>
 
-        <main className="flex-1 p-4 lg:p-6 overflow-x-hidden">{children}</main>
+        <main className="flex-1 p-4 lg:p-6 overflow-x-hidden print:p-0">{children}</main>
       </div>
     </div>
   );

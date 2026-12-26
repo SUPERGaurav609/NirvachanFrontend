@@ -223,7 +223,8 @@ export default function PrintReport() {
       </div>
 
       {/* Printable Official Format */}
-      <div className="bg-white rounded-xl border border-slate-300 shadow-sm overflow-x-auto relative print:border-black print:rounded-none print:shadow-none">
+      <div className="bg-white rounded-xl border border-slate-400 shadow-sm overflow-x-auto relative print:border print:border-black print:rounded-none print:shadow-none print:min-h-[96vh] flex flex-col justify-between">
+        <div>
         {/* Watermark */}
         <div className="pointer-events-none fixed inset-0 hidden print:flex items-center justify-center opacity-10 z-0">
           <img src="/eci-logo.jpg" alt="Watermark" className="w-96 h-96 object-contain" />
@@ -296,7 +297,8 @@ export default function PrintReport() {
         )}
 
         {/* Official Footer with Signature */}
-        <div className="border-t border-slate-400 px-4 py-3 flex items-end justify-between text-xs relative z-10 mt-4">
+        </div>
+        <div className="border-t border-slate-400 print:border-black px-4 py-3 flex items-end justify-between text-xs relative z-10 mt-auto">
           <div className="text-slate-700 font-medium">1 जनवरी को आयु</div>
           <div className="text-center">
             {user?.signature && (

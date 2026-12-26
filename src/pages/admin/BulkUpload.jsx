@@ -8,9 +8,20 @@ export default function BulkUpload() {
   const [uploads, setUploads] = useState([]);
   const [districts, setDistricts] = useState([]);
   const [panchayats, setPanchayats] = useState([]);
+  const [blocks, setBlocks] = useState([]);
+  const [gramPanchayats, setGramPanchayats] = useState([]);
+  const [pollingCenters, setPollingCenters] = useState([]);
+  const [pollingBooths, setPollingBooths] = useState([]);
+  const [wards, setWards] = useState([]);
   const [villages, setVillages] = useState([]);
+
   const [district, setDistrict] = useState('');
   const [panchayat, setPanchayat] = useState('');
+  const [block, setBlock] = useState('');
+  const [gramPanchayat, setGramPanchayat] = useState('');
+  const [pollingCenter, setPollingCenter] = useState('');
+  const [pollingBooth, setPollingBooth] = useState('');
+  const [ward, setWard] = useState('');
   const [village, setVillage] = useState('');
   const [file, setFile] = useState(null);
   const [uploading, setUploading] = useState(false);
@@ -22,15 +33,25 @@ export default function BulkUpload() {
   const load = async () => {
     setLoading(true);
     try {
-      const [uRes, dRes, pRes, vRes] = await Promise.all([
+      const [uRes, dRes, pRes, bRes, gRes, pcRes, pbRes, wRes, vRes] = await Promise.all([
         api.get('/admin/bulk-uploads'),
         api.get('/admin/districts'),
         api.get('/admin/panchayats'),
+        api.get('/admin/blocks'),
+        api.get('/admin/gram-panchayats'),
+        api.get('/admin/polling-centers'),
+        api.get('/admin/polling-booths'),
+        api.get('/admin/wards'),
         api.get('/admin/villages'),
       ]);
       setUploads(uRes.data);
       setDistricts(dRes.data);
       setPanchayats(pRes.data);
+      setBlocks(bRes.data);
+      setGramPanchayats(gRes.data);
+      setPollingCenters(pcRes.data);
+      setPollingBooths(pbRes.data);
+      setWards(wRes.data);
       setVillages(vRes.data);
     } finally {
       setLoading(false);
@@ -54,6 +75,11 @@ export default function BulkUpload() {
       formData.append('pdf', file);
       if (district) formData.append('district', district);
       if (panchayat) formData.append('panchayat', panchayat);
+      if (block) formData.append('block', block);
+      if (gramPanchayat) formData.append('gramPanchayat', gramPanchayat);
+      if (pollingCenter) formData.append('pollingCenter', pollingCenter);
+      if (pollingBooth) formData.append('pollingBooth', pollingBooth);
+      if (ward) formData.append('ward', ward);
       if (village) formData.append('village', village);
 
       await api.post('/admin/bulk-uploads', formData, {
@@ -98,14 +124,87 @@ export default function BulkUpload() {
             value={panchayat}
             onChange={(e) => {
               setPanchayat(e.target.value);
+              setBlock('');
               setVillage('');
             }}
             className="px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none"
           >
-            <option value="">Select Panchayat (Optional)</option>
+            <option value="">तहसील चुनें (Tahsil)</option>
             {filteredPanchayats.map((p) => (
               <option key={p._id} value={p._id}>
                 {p.name}
+              </option>
+            ))}
+          </select>
+
+          <select
+            value={block}
+            onChange={(e) => {
+              setBlock(e.target.value);
+              setGramPanchayat('');
+            }}
+            className="px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none"
+          >
+            <option value="">विकास खण्ड चुनें (Block)</option>
+            {blocks
+              .filter((b) => !panchayat || b.panchayat?._id === panchayat || b.panchayat === panchayat)
+              .map((b) => (
+                <option key={b._id} value={b._id}>
+                  {b.name}
+                </option>
+              ))}
+          </select>
+
+          <select
+            value={gramPanchayat}
+            onChange={(e) => setGramPanchayat(e.target.value)}
+            className="px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none"
+          >
+            <option value="">ग्राम पंचायत चुनें (Gram Panchayat)</option>
+            {gramPanchayats
+              .filter((g) => !block || g.block?._id === block || g.block === block)
+              .map((g) => (
+                <option key={g._id} value={g._id}>
+                  {g.name}
+                </option>
+              ))}
+          </select>
+
+          <select
+            value={pollingCenter}
+            onChange={(e) => setPollingCenter(e.target.value)}
+            className="px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none"
+          >
+            <option value="">मतदान केन्द्र चुनें (Center)</option>
+            {pollingCenters.map((c) => (
+              <option key={c._id} value={c._id}>
+                {c.name}
+              </option>
+            ))}
+          </select>
+
+          <select
+            value={pollingBooth}
+            onChange={(e) => setPollingBooth(e.target.value)}
+            className="px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none"
+          >
+            <option value="">मतदान स्थल चुनें (Booth)</option>
+            {pollingBooths.map((b) => (
+              <option key={b._id} value={b._id}>
+                {b.name}
+              </option>
+            ))}
+          </select>
+
+          <select
+            value={ward}
+            onChange={(e) => setWard(e.target.value)}
+            className="px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none"
+          >
+            <option value="">वार्ड नं० चुनें (Ward)</option>
+            {wards.map((w) => (
+              <option key={w._id} value={w._id}>
+                वार्ड {w.wardNumber}
               </option>
             ))}
           </select>
@@ -154,6 +253,7 @@ export default function BulkUpload() {
               <th className="px-4 py-3">File Name</th>
               <th className="px-4 py-3">Location</th>
               <th className="px-4 py-3">Pages</th>
+              <th className="px-4 py-3">Records Imported</th>
               <th className="px-4 py-3">Uploaded By</th>
               <th className="px-4 py-3">Date</th>
             </tr>
@@ -177,6 +277,7 @@ export default function BulkUpload() {
                   {[u.district?.name, u.panchayat?.name, u.village?.name].filter(Boolean).join(' / ') || 'All'}
                 </td>
                 <td className="px-4 py-3 text-slate-600">{u.extractedPages}</td>
+                <td className="px-4 py-3 font-medium text-emerald-700">{u.recordsImported || 0}</td>
                 <td className="px-4 py-3 text-slate-600">{u.uploadedBy?.name}</td>
                 <td className="px-4 py-3 text-slate-500">{new Date(u.createdAt).toLocaleDateString()}</td>
               </tr>

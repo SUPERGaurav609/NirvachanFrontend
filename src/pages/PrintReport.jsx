@@ -262,29 +262,29 @@ export default function PrintReport() {
           <img src="/sec-watermark.png" alt="Watermark" className="w-[460px] h-[460px] object-contain opacity-90" />
         </div>
 
-        {/* Official Header */}
-        <div className="border-b border-slate-400 print:border-black p-3 text-xs relative z-10">
-          <div className="flex justify-between items-center font-bold text-sm pb-1.5 mb-2">
-            <span className="w-16" />
-            <span className="text-center">पंचायत निर्वाचक नामावली (प्रथम अनुपूरक)</span>
-            <span className="text-xs font-normal w-16 text-right">Page - 1</span>
-          </div>
-          <div className="grid grid-cols-3 gap-y-1 gap-x-4 text-slate-800">
-            <div><span className="font-semibold">1- जनपद :</span> {selectedDistrict}</div>
-            <div><span className="font-semibold">2- विकास खण्ड :</span> {selectedBlock}</div>
-            <div><span className="font-semibold">3- तहसील :</span> {selectedTahsil}</div>
-            <div className="col-span-2"><span className="font-semibold">4- मतदान केन्द्र :</span> {selectedCenter}</div>
-            <div><span className="font-semibold">5- वार्ड संख्या :</span> {selectedWard}</div>
-            <div className="col-span-3"><span className="font-semibold">6- मतदान स्थल :</span> {selectedBooth}</div>
-            <div className="col-span-3"><span className="font-semibold">7- सम्मिलित राजस्व ग्राम :</span> {selectedVillage}</div>
-          </div>
-        </div>
-
         {loading ? (
           <Loader text="Loading report..." />
         ) : (
           <table className="w-full text-xs text-left border-collapse relative z-10">
             <thead className="bg-slate-50 text-slate-900 border-b border-slate-400 print:border-black">
+              <tr className="bg-white border-b border-slate-400 print:border-black">
+                <th colSpan={12} className="p-3 font-normal text-left">
+                  <div className="flex justify-between items-center font-bold text-sm pb-1.5 mb-2">
+                    <span className="w-16" />
+                    <span className="text-center">पंचायत निर्वाचक नामावली (प्रथम अनुपूरक)</span>
+                    <span className="text-xs font-normal w-16 text-right">Page - 1</span>
+                  </div>
+                  <div className="grid grid-cols-3 gap-y-1 gap-x-4 text-slate-800">
+                    <div><span className="font-semibold">1- जनपद :</span> {selectedDistrict}</div>
+                    <div><span className="font-semibold">2- विकास खण्ड :</span> {selectedBlock}</div>
+                    <div><span className="font-semibold">3- तहसील :</span> {selectedTahsil}</div>
+                    <div className="col-span-2"><span className="font-semibold">4- मतदान केन्द्र :</span> {selectedCenter}</div>
+                    <div><span className="font-semibold">5- वार्ड संख्या :</span> {selectedWard}</div>
+                    <div className="col-span-3"><span className="font-semibold">6- मतदान स्थल :</span> {selectedBooth}</div>
+                    <div className="col-span-3"><span className="font-semibold">7- सम्मिलित राजस्व ग्राम :</span> {selectedVillage}</div>
+                  </div>
+                </th>
+              </tr>
               <tr>
                 <th className="px-2 py-1.5">क्र०सं०</th>
                 <th className="px-2 py-1.5">मकान नं०</th>

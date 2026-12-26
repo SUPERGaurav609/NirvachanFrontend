@@ -271,7 +271,7 @@ export default function PrintReport() {
                 <th colSpan={12} className="p-3 font-normal text-left">
                   <div className="flex justify-between items-center font-bold text-sm pb-1.5 mb-2">
                     <span className="w-16" />
-                    <span className="text-center">पंचायत निर्वाचक नामावली (प्रथम अनुपूरक)</span>
+                    <span className="text-center">पंचायत निर्वाचक नामावली 2027 (प्रथम अनुपूरक)</span>
                     <span className="text-xs font-normal w-16 text-right">Page - 1</span>
                   </div>
                   <div className="grid grid-cols-3 gap-y-1 gap-x-4 text-slate-800">

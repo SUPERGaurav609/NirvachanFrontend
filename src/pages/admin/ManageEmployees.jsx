@@ -15,6 +15,7 @@ export default function ManageEmployees() {
     district: '',
     panchayat: '',
     employeeCode: '',
+    signature: '',
     isActive: true,
   });
   const [editingId, setEditingId] = useState(null);
@@ -63,6 +64,7 @@ export default function ManageEmployees() {
         district: '',
         panchayat: '',
         employeeCode: '',
+        signature: '',
         isActive: true,
       });
       setEditingId(null);
@@ -70,6 +72,16 @@ export default function ManageEmployees() {
     } catch (err) {
       setError(err.response?.data?.message || 'Operation failed');
     }
+  };
+
+  const handleSignatureUpload = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      setForm((prev) => ({ ...prev, signature: reader.result }));
+    };
+    reader.readAsDataURL(file);
   };
 
   const handleEdit = (emp) => {
@@ -81,6 +93,7 @@ export default function ManageEmployees() {
       district: emp.district?._id || '',
       panchayat: emp.panchayat?._id || '',
       employeeCode: emp.employeeCode || '',
+      signature: emp.signature || '',
       isActive: emp.isActive,
     });
   };
@@ -166,6 +179,24 @@ export default function ManageEmployees() {
             />
             Active Account
           </label>
+          <div className="sm:col-span-2 lg:col-span-4 flex flex-wrap items-center gap-4">
+            <div className="flex-1 min-w-[220px]">
+              <label className="block text-xs font-medium text-slate-600 mb-1">
+                तहसील हस्ताक्षर अपलोड (Upload Signature Image)
+              </label>
+              <input
+                type="file"
+                accept="image/*"
+                onChange={handleSignatureUpload}
+                className="w-full px-3 py-1.5 border border-slate-300 rounded-lg text-sm file:mr-3 file:py-1 file:px-3 file:rounded-md file:border-0 file:bg-orange-50 file:text-orange-700 file:font-medium"
+              />
+            </div>
+            {form.signature && (
+              <div className="p-1.5 border border-slate-200 rounded-lg bg-slate-50">
+                <img src={form.signature} alt="Signature" className="h-10 object-contain" />
+              </div>
+            )}
+          </div>
         </div>
 
         <div className="flex gap-2">

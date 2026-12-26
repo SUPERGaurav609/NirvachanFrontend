@@ -294,6 +294,23 @@ export default function PrintReport() {
             </tbody>
           </table>
         )}
+
+        {/* Official Footer with Signature */}
+        <div className="border-t border-slate-400 px-4 py-3 flex items-end justify-between text-xs relative z-10 mt-4">
+          <div className="text-slate-700 font-medium">1 जनवरी को आयु</div>
+          <div className="text-center">
+            {user?.signature && (
+              <img
+                src={user.signature}
+                alt="Officer Signature"
+                className="h-12 mx-auto mb-1 object-contain"
+              />
+            )}
+            <p className="font-semibold text-slate-800">
+              निर्वाचक रजिस्ट्रीकरण अधिकारी / सहायक निर्वाचक रजिस्ट्रीकरण अधिकारी
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   );

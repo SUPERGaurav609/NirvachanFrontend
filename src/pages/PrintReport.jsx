@@ -299,31 +299,46 @@ export default function PrintReport() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-300">
-              {records.length === 0 && (
-                <tr>
-                  <td colSpan={10} className="px-4 py-8 text-center text-slate-500">
-                    चुनी गई प्रक्रिया में वार्ड/मतदान स्थल में कोई डाटा उपलब्ध नहीं है |
-                  </td>
-                </tr>
-              )}
-              {records.map((r, idx) => (
-                <tr key={r._id} className="hover:bg-slate-50">
-                  <td className="px-2 py-1.5 border-r border-slate-300 font-medium">
-                    {r.actionType === 'NEW_ADD' ? '1-परिवर्धन' : r.actionType === 'MARRIED_REMOVE' ? '3-अप०' : '2-संशोधन'}
-                  </td>
-                  <td className="px-2 py-1.5 border-r border-slate-300">{idx + 1}</td>
-                  <td className="px-2 py-1.5 border-r border-slate-300">{r.epicNumber || '-'}</td>
-                  <td className="px-2 py-1.5 border-r border-slate-300">{r.houseNumber || '-'}</td>
-                  <td className="px-2 py-1.5 border-r border-slate-300 font-medium text-slate-900">{r.voterName}</td>
-                  <td className="px-2 py-1.5 border-r border-slate-300">{r.relativeName || '-'}</td>
-                  <td className="px-2 py-1.5 border-r border-slate-300">
-                    {r.gender === 'Male' ? 'पु' : r.gender === 'Female' ? 'म' : 'अ'}
-                  </td>
-                  <td className="px-2 py-1.5 border-r border-slate-300">{r.age}</td>
-                  <td className="px-2 py-1.5 border-r border-slate-300">{r.mobile || ''}</td>
-                  <td className="px-2 py-1.5"></td>
-                </tr>
-              ))}
+              {[
+                { key: 'NEW_ADD', title: 'परिवर्धन (New Record)', label: '1-परिवर्धन' },
+                { key: 'DIE_REMOVE', title: 'संशोधन (Sanshodhan)', label: '2-संशोधन' },
+                { key: 'MARRIED_REMOVE', title: 'अपमार्जन (Deletion)', label: '3-अप०' },
+              ].map((sec) => {
+                const secRecords = records.filter((r) => r.actionType === sec.key);
+                return (
+                  <>
+                    <tr key={`${sec.key}-hdr`} className="bg-slate-100/80">
+                      <td colSpan={10} className="px-3 py-1.5 text-center font-bold text-slate-900 border-y border-slate-400">
+                        {sec.title}
+                      </td>
+                    </tr>
+                    {secRecords.length === 0 ? (
+                      <tr key={`${sec.key}-empty`}>
+                        <td colSpan={10} className="px-4 py-3 text-center text-slate-500">
+                          कोई डेटा उपलब्ध नहीं है |
+                        </td>
+                      </tr>
+                    ) : (
+                      secRecords.map((r, idx) => (
+                        <tr key={r._id} className="hover:bg-slate-50">
+                          <td className="px-2 py-1.5 border-r border-slate-300 font-medium">{sec.label}</td>
+                          <td className="px-2 py-1.5 border-r border-slate-300">{idx + 1}</td>
+                          <td className="px-2 py-1.5 border-r border-slate-300">{r.epicNumber || '-'}</td>
+                          <td className="px-2 py-1.5 border-r border-slate-300">{r.houseNumber || '-'}</td>
+                          <td className="px-2 py-1.5 border-r border-slate-300 font-medium text-slate-900">{r.voterName}</td>
+                          <td className="px-2 py-1.5 border-r border-slate-300">{r.relativeName || '-'}</td>
+                          <td className="px-2 py-1.5 border-r border-slate-300">
+                            {r.gender === 'Male' ? 'पु' : r.gender === 'Female' ? 'म' : 'अ'}
+                          </td>
+                          <td className="px-2 py-1.5 border-r border-slate-300">{r.age}</td>
+                          <td className="px-2 py-1.5 border-r border-slate-300">{r.mobile || ''}</td>
+                          <td className="px-2 py-1.5"></td>
+                        </tr>
+                      ))
+                    )}
+                  </>
+                );
+              })}
             </tbody>
           </table>
         )}

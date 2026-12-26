@@ -100,7 +100,7 @@ export default function ManagePollingBooths() {
             onChange={(e) => setForm({ ...form, panchayat: e.target.value, pollingCenter: '' })}
             className="px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none"
           >
-            <option value="">ग्राम पंचायत चुनें *</option>
+            <option value="">तहसील चुनें *</option>
             {filteredPanchayats.map((p) => <option key={p._id} value={p._id}>{p.name}</option>)}
           </select>
           <select
@@ -160,7 +160,7 @@ export default function ManagePollingBooths() {
                   <th className="px-4 py-3">मतदान स्थल</th>
                   <th className="px-4 py-3">कोड</th>
                   <th className="px-4 py-3">मतदान केन्द्र</th>
-                  <th className="px-4 py-3">ग्राम पंचायत</th>
+                  <th className="px-4 py-3">तहसील</th>
                   <th className="px-4 py-3 text-right">Actions</th>
                 </tr>
               </thead>

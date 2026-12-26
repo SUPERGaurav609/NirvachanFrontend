@@ -100,7 +100,7 @@ export default function ManageWards() {
             onChange={(e) => setForm({ ...form, panchayat: e.target.value, pollingCenter: '' })}
             className="px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none"
           >
-            <option value="">ग्राम पंचायत चुनें *</option>
+            <option value="">तहसील चुनें *</option>
             {filteredPanchayats.map((p) => <option key={p._id} value={p._id}>{p.name}</option>)}
           </select>
           <select
@@ -158,7 +158,7 @@ export default function ManageWards() {
                   <th className="px-4 py-3 w-16">क्र०</th>
                   <th className="px-4 py-3">वार्ड नं०</th>
                   <th className="px-4 py-3">सम्बद्ध वार्ड</th>
-                  <th className="px-4 py-3">ग्राम पंचायत / जिला</th>
+                  <th className="px-4 py-3">तहसील / जिला</th>
                   <th className="px-4 py-3 text-right">Actions</th>
                 </tr>
               </thead>

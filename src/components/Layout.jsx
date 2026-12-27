@@ -41,7 +41,7 @@ export default function Layout({ children }) {
     { to: '/admin/polling-booths', label: 'मतदान स्थल (Booth)', icon: MapPinned },
     { to: '/admin/wards', label: 'वार्ड नं० (Ward)', icon: Hash },
     { to: '/admin/villages', label: 'राजस्व ग्राम (Village)', icon: Home },
-    { to: '/admin/bulk-upload', label: 'Bulk Upload (PDF)', icon: FileUp },
+    { to: '/admin/bulk-upload', label: 'Bulk Upload (Excel)', icon: FileUp },
     { to: '/admin/panchayat-data', label: 'डेटा प्रबंधन (Data)', icon: Database },
     { to: '/admin/print-report', label: 'प्रिंट / Export / PDF', icon: Printer },
     { to: '/admin/employees', label: 'Tahsil Employees', icon: Users },

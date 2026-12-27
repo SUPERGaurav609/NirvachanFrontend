@@ -97,10 +97,10 @@ export default function BulkUpload() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-xl font-bold text-slate-800">Manage Bulk Upload (Excel / CSV / PDF)</h1>
+      <h1 className="text-xl font-bold text-slate-800">Manage Bulk Upload (Excel)</h1>
 
       <form onSubmit={handleUpload} className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4">
-        <h2 className="font-semibold text-slate-700 text-sm">Upload Electoral Roll (Excel .xlsx/.xls, CSV, or PDF)</h2>
+        <h2 className="font-semibold text-slate-700 text-sm">Upload Electoral Roll (Excel .xlsx / .xls / .csv)</h2>
         {error && <p className="text-sm text-rose-600">{error}</p>}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <select
@@ -224,7 +224,7 @@ export default function BulkUpload() {
 
           <input
             type="file"
-            accept=".pdf,.xlsx,.xls,.csv"
+            accept=".xlsx,.xls,.csv"
             required
             onChange={(e) => setFile(e.target.files[0])}
             className="px-3 py-1.5 border border-slate-300 rounded-lg text-sm file:mr-3 file:py-1 file:px-3 file:rounded-md file:border-0 file:bg-indigo-50 file:text-indigo-700 file:font-medium"

@@ -97,10 +97,10 @@ export default function BulkUpload() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-xl font-bold text-slate-800">Manage Bulk Upload (PDF)</h1>
+      <h1 className="text-xl font-bold text-slate-800">Manage Bulk Upload (Excel / CSV / PDF)</h1>
 
       <form onSubmit={handleUpload} className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4">
-        <h2 className="font-semibold text-slate-700 text-sm">Upload Electoral Roll / Nirvachan PDF</h2>
+        <h2 className="font-semibold text-slate-700 text-sm">Upload Electoral Roll (Excel .xlsx/.xls, CSV, or PDF)</h2>
         {error && <p className="text-sm text-rose-600">{error}</p>}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <select
@@ -224,7 +224,7 @@ export default function BulkUpload() {
 
           <input
             type="file"
-            accept="application/pdf"
+            accept=".pdf,.xlsx,.xls,.csv"
             required
             onChange={(e) => setFile(e.target.files[0])}
             className="px-3 py-1.5 border border-slate-300 rounded-lg text-sm file:mr-3 file:py-1 file:px-3 file:rounded-md file:border-0 file:bg-indigo-50 file:text-indigo-700 file:font-medium"
@@ -237,7 +237,7 @@ export default function BulkUpload() {
           className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-lg cursor-pointer"
         >
           <FileUp className="w-4 h-4" />
-          {uploading ? 'Uploading & Parsing PDF...' : 'Upload PDF'}
+          {uploading ? 'Uploading & Importing Data...' : 'Upload & Import'}
         </button>
       </form>
 

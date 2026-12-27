@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import api from '../../api/axios';
-import { UserPlus, Trash2, FileEdit, CheckCircle2 } from 'lucide-react';
+import { UserPlus, Trash2, FileEdit, CheckCircle2, Search, X } from 'lucide-react';
 
 export default function ManageNirvachanData() {
   const [masters, setMasters] = useState({
@@ -34,6 +34,11 @@ export default function ManageNirvachanData() {
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
+  const [searchQuery, setSearchQuery] = useState('');
+  const [searchResults, setSearchResults] = useState([]);
+  const [searching, setSearching] = useState(false);
+  const [searchAttempted, setSearchAttempted] = useState(false);
+
   useEffect(() => {
     api.get('/panchayat/masters').then((res) => setMasters(res.data));
   }, []);
@@ -65,6 +70,45 @@ export default function ManageNirvachanData() {
     }
   };
 
+  const handleSearch = async () => {
+    const q = searchQuery.trim();
+    if (!q) return;
+    setSearching(true);
+    setSearchAttempted(true);
+    try {
+      const res = await api.get('/panchayat/nirvachan-data', { params: { search: q } });
+      setSearchResults(res.data || []);
+    } catch {
+      setSearchResults([]);
+    } finally {
+      setSearching(false);
+    }
+  };
+
+  const handleSelectRecord = (record) => {
+    setForm({
+      voterName: record.voterName || '',
+      relativeName: record.relativeName || '',
+      relationType: record.relationType || 'Father',
+      age: record.age || 18,
+      gender: record.gender || 'Male',
+      epicNumber: record.epicNumber || '',
+      houseNumber: record.houseNumber || '',
+      mobile: record.mobile || '',
+      block: record.block?._id || record.block || '',
+      gramPanchayat: record.gramPanchayat?._id || record.gramPanchayat || '',
+      pollingCenter: record.pollingCenter?._id || record.pollingCenter || '',
+      pollingBooth: record.pollingBooth?._id || record.pollingBooth || '',
+      ward: record.ward?._id || record.ward || '',
+      attachedWard: record.attachedWard || '',
+      village: record.village?._id || record.village || '',
+      remarks: record.remarks || '',
+    });
+    setSearchResults([]);
+    setSearchAttempted(false);
+    setMessage(`Selected: ${record.voterName}`);
+  };
+
   const tabs = [
     { id: 'NEW_ADD', label: 'New Record (नया रिकॉर्ड)', icon: UserPlus, color: 'text-emerald-600' },
     { id: 'MARRIED_REMOVE', label: 'Deletion (विलोपन)', icon: Trash2, color: 'text-rose-600' },
@@ -91,6 +135,8 @@ export default function ManageNirvachanData() {
                 setActionType(t.id);
                 setMessage('');
                 setError('');
+                setSearchResults([]);
+                setSearchAttempted(false);
               }}
               className={`p-4 rounded-xl border text-left flex items-center gap-3 transition-all cursor-pointer ${
                 active
@@ -104,6 +150,83 @@ export default function ManageNirvachanData() {
           );
         })}
       </div>
+
+      {(actionType === 'MARRIED_REMOVE' || actionType === 'DIE_REMOVE') && (
+        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-3">
+          <label className="block text-xs font-semibold text-slate-700">
+            रिकॉर्ड खोजें (Search Existing Voter by Name or Serial / EPIC / House No.)
+          </label>
+          <div className="flex gap-2">
+            <div className="relative flex-1">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault();
+                    handleSearch();
+                  }
+                }}
+                placeholder="नाम या क्रमांक / EPIC / मकान नं० लिखें..."
+                className="w-full pl-9 pr-8 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-indigo-500"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery('');
+                    setSearchResults([]);
+                    setSearchAttempted(false);
+                  }}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={handleSearch}
+              disabled={searching || !searchQuery.trim()}
+              className="px-4 py-2 bg-slate-800 hover:bg-slate-900 disabled:opacity-50 text-white text-sm font-medium rounded-lg cursor-pointer"
+            >
+              {searching ? 'Searching...' : 'Search'}
+            </button>
+          </div>
+
+          {searchResults.length > 0 && (
+            <div className="max-h-56 overflow-y-auto border border-slate-200 rounded-lg divide-y divide-slate-100">
+              {searchResults.map((r) => (
+                <button
+                  key={r._id}
+                  type="button"
+                  onClick={() => handleSelectRecord(r)}
+                  className="w-full text-left px-3 py-2.5 hover:bg-indigo-50 transition-colors flex items-center justify-between gap-3 cursor-pointer"
+                >
+                  <div>
+                    <div className="text-sm font-semibold text-slate-800">{r.voterName}</div>
+                    <div className="text-xs text-slate-500">
+                      {r.relativeName ? `पिता/पति: ${r.relativeName} • ` : ''}
+                      {r.village?.name ? `ग्राम: ${r.village.name} • ` : ''}
+                      आयु: {r.age} ({r.gender})
+                    </div>
+                  </div>
+                  <div className="text-right text-xs text-slate-600 shrink-0">
+                    {r.epicNumber && <div>EPIC: {r.epicNumber}</div>}
+                    {r.houseNumber && <div>मकान नं०: {r.houseNumber}</div>}
+                  </div>
+                </button>
+              ))}
+            </div>
+          )}
+
+          {searchAttempted && !searching && searchResults.length === 0 && (
+            <p className="text-xs text-slate-500">कोई रिकॉर्ड नहीं मिला (No matching records found).</p>
+          )}
+        </div>
+      )}
 
       <form onSubmit={handleSubmit} className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
         {message && (

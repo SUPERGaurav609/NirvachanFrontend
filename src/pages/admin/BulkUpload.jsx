@@ -6,6 +6,7 @@ import Loader from '../../components/Loader';
 
 export default function BulkUpload() {
   const [uploads, setUploads] = useState([]);
+  const [importedRecords, setImportedRecords] = useState([]);
   const [districts, setDistricts] = useState([]);
   const [panchayats, setPanchayats] = useState([]);
   const [blocks, setBlocks] = useState([]);
@@ -82,9 +83,10 @@ export default function BulkUpload() {
       if (ward) formData.append('ward', ward);
       if (village) formData.append('village', village);
 
-      await api.post('/admin/bulk-uploads', formData, {
+      const res = await api.post('/admin/bulk-uploads', formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
       });
+      setImportedRecords(res.data?.importedRecords || []);
       setFile(null);
       e.target.reset();
       load();
@@ -288,6 +290,40 @@ export default function BulkUpload() {
           </>
         )}
       </div>
+
+      {importedRecords.length > 0 && (
+        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-x-auto">
+          <div className="px-4 py-3 border-b border-slate-200 bg-emerald-50/60 flex items-center justify-between">
+            <h2 className="font-semibold text-emerald-800 text-sm">
+              Imported Voter Records ({importedRecords.length})
+            </h2>
+          </div>
+          <table className="w-full text-sm text-left">
+            <thead className="bg-slate-50 text-slate-600 text-xs uppercase">
+              <tr>
+                <th className="px-4 py-2.5">S.No.</th>
+                <th className="px-4 py-2.5">House No.</th>
+                <th className="px-4 py-2.5">Voter Name</th>
+                <th className="px-4 py-2.5">Relative Name</th>
+                <th className="px-4 py-2.5">Gender</th>
+                <th className="px-4 py-2.5">Age</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {importedRecords.map((r, i) => (
+                <tr key={i} className="hover:bg-slate-50">
+                  <td className="px-4 py-2 text-slate-500">{i + 1}</td>
+                  <td className="px-4 py-2 text-slate-600">{r.houseNumber || '-'}</td>
+                  <td className="px-4 py-2 font-medium text-slate-800">{r.voterName}</td>
+                  <td className="px-4 py-2 text-slate-600">{r.relativeName || '-'}</td>
+                  <td className="px-4 py-2 text-slate-600">{r.gender}</td>
+                  <td className="px-4 py-2 text-slate-600">{r.age}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
     </div>
   );
 }

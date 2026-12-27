@@ -311,33 +311,6 @@ export default function ManageNirvachanData() {
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-600 mb-1">सम्बद्ध वार्ड (Attached Ward)</label>
-            <input
-              type="text"
-              value={form.attachedWard}
-              onChange={(e) => setForm({ ...form, attachedWard: e.target.value })}
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-orange-500"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-medium text-slate-600 mb-1">राजस्व ग्राम (Village) *</label>
-            <select
-              required
-              value={form.village}
-              onChange={(e) => setForm({ ...form, village: e.target.value })}
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-orange-500"
-            >
-              <option value="">राजस्व ग्राम चुनें</option>
-              {masters.villages.map((v) => (
-                <option key={v._id} value={v._id}>
-                  {v.name}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
             <label className="block text-xs font-medium text-slate-600 mb-1">निर्वाचक का नाम लिखें (Voter Name) *</label>
             <input
               type="text"

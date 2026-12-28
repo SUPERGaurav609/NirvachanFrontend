@@ -125,6 +125,7 @@ export default function PrintReport() {
   const selectedDistrict = masters.districts.find((d) => d._id === filters.district)?.name || user?.district?.name || records[0]?.district?.name || '-';
   const selectedBlock = masters.blocks.find((b) => b._id === filters.block)?.name || records[0]?.block?.name || '-';
   const selectedTahsil = masters.panchayats.find((p) => p._id === filters.panchayat)?.name || user?.panchayat?.name || records[0]?.panchayat?.name || '-';
+  const selectedGramPanchayat = masters.gramPanchayats.find((g) => g._id === filters.gramPanchayat)?.name || records[0]?.gramPanchayat?.name || '-';
   const selectedCenter = masters.pollingCenters.find((c) => c._id === filters.pollingCenter)?.name || records[0]?.pollingCenter?.name || '-';
   const selectedBooth = masters.pollingBooths.find((b) => b._id === filters.pollingBooth)?.name || records[0]?.pollingBooth?.name || '-';
   const selectedWard = masters.wards.find((w) => w._id === filters.ward)?.wardNumber || records[0]?.ward?.wardNumber || '-';
@@ -277,7 +278,7 @@ export default function PrintReport() {
                   <div className="grid grid-cols-3 gap-y-1 gap-x-4 text-slate-800">
                     <div><span className="font-semibold">1- जनपद :</span> {selectedDistrict}</div>
                     <div><span className="font-semibold">2- विकास खण्ड :</span> {selectedBlock}</div>
-                    <div><span className="font-semibold">3- तहसील :</span> {selectedTahsil}</div>
+                    <div><span className="font-semibold">3- ग्राम पंचायत :</span> {selectedGramPanchayat}</div>
                     <div className="col-span-2"><span className="font-semibold">4- मतदान केन्द्र :</span> {selectedCenter}</div>
                     <div><span className="font-semibold">5- वार्ड संख्या :</span> {selectedWard}</div>
                     <div className="col-span-3"><span className="font-semibold">6- मतदान स्थल :</span> {selectedBooth}</div>
@@ -388,7 +389,7 @@ export default function PrintReport() {
                   <div className="grid grid-cols-3 gap-y-1 gap-x-4 text-slate-800">
                     <div><span className="font-semibold">1- जनपद :</span> {selectedDistrict}</div>
                     <div><span className="font-semibold">2- विकास खण्ड :</span> {selectedBlock}</div>
-                    <div><span className="font-semibold">3- तहसील :</span> {selectedTahsil}</div>
+                    <div><span className="font-semibold">3- ग्राम पंचायत :</span> {selectedGramPanchayat}</div>
                     <div className="col-span-2"><span className="font-semibold">4- मतदान केन्द्र :</span> {selectedCenter}</div>
                     <div><span className="font-semibold">5- वार्ड संख्या :</span> {selectedWard}</div>
                     <div className="col-span-3"><span className="font-semibold">6- मतदान स्थल :</span> {selectedBooth}</div>
@@ -410,31 +411,54 @@ export default function PrintReport() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-300">
-              {records.length === 0 && (
-                <tr>
-                  <td colSpan={10} className="px-4 py-8 text-center text-slate-500">
-                    चुनी गई प्रक्रिया में वार्ड/मतदान स्थल में कोई डाटा उपलब्ध नहीं है |
-                  </td>
-                </tr>
-              )}
-              {records.map((r, idx) => (
-                <tr key={r._id} className="hover:bg-slate-50">
-                  <td className="px-2 py-1.5 border-r border-slate-300 font-medium">
-                    {r.actionType === 'NEW_ADD' ? '1-परिवर्धन' : r.actionType === 'MARRIED_REMOVE' ? '3-अप०' : '2-संशोधन'}
-                  </td>
-                  <td className="px-2 py-1.5 border-r border-slate-300">{idx + 1}</td>
-                  <td className="px-2 py-1.5 border-r border-slate-300">{r.epicNumber || '-'}</td>
-                  <td className="px-2 py-1.5 border-r border-slate-300">{r.houseNumber || '-'}</td>
-                  <td className="px-2 py-1.5 border-r border-slate-300 font-medium text-slate-900">{r.voterName}</td>
-                  <td className="px-2 py-1.5 border-r border-slate-300">{r.relativeName || '-'}</td>
-                  <td className="px-2 py-1.5 border-r border-slate-300">
-                    {r.gender === 'Male' ? 'पु' : r.gender === 'Female' ? 'म' : 'अ'}
-                  </td>
-                  <td className="px-2 py-1.5 border-r border-slate-300">{r.age}</td>
-                  <td className="px-2 py-1.5 border-r border-slate-300">{r.mobile || ''}</td>
-                  <td className="px-2 py-1.5"></td>
-                </tr>
-              ))}
+              {(() => {
+                let serialCounter = 0;
+                return [
+                  { key: 'NEW_ADD', title: 'परिवर्धन' },
+                  { key: 'DIE_REMOVE', title: 'संशोधन' },
+                  { key: 'MARRIED_REMOVE', title: 'अपमार्जन' },
+                ].map((sec) => {
+                  const secRecords = records.filter((r) => r.actionType === sec.key);
+                  return (
+                    <>
+                      <tr key={`${sec.key}-hdr`} className="bg-slate-50 border-y border-slate-300">
+                        <td colSpan={10} className="px-3 py-1.5 text-center font-bold text-slate-900">
+                          {sec.title}
+                        </td>
+                      </tr>
+                      {secRecords.length === 0 ? (
+                        <tr key={`${sec.key}-empty`}>
+                          <td colSpan={10} className="px-4 py-2 text-center text-slate-500">
+                            कोई डेटा उपलब्ध नहीं है
+                          </td>
+                        </tr>
+                      ) : (
+                        secRecords.map((r) => {
+                          serialCounter += 1;
+                          return (
+                            <tr key={r._id} className="hover:bg-slate-50">
+                              <td className="px-2 py-1.5 border-r border-slate-300 font-medium">
+                                {r.actionType === 'NEW_ADD' ? '1-परिवर्धन' : r.actionType === 'MARRIED_REMOVE' ? '3-अप०' : '2-संशोधन'}
+                              </td>
+                              <td className="px-2 py-1.5 border-r border-slate-300">{serialCounter}</td>
+                              <td className="px-2 py-1.5 border-r border-slate-300">{r.epicNumber || '-'}</td>
+                              <td className="px-2 py-1.5 border-r border-slate-300">{r.houseNumber || '-'}</td>
+                              <td className="px-2 py-1.5 border-r border-slate-300 font-medium text-slate-900">{r.voterName}</td>
+                              <td className="px-2 py-1.5 border-r border-slate-300">{r.relativeName || '-'}</td>
+                              <td className="px-2 py-1.5 border-r border-slate-300">
+                                {r.gender === 'Male' ? 'पु' : r.gender === 'Female' ? 'म' : 'अ'}
+                              </td>
+                              <td className="px-2 py-1.5 border-r border-slate-300">{r.age}</td>
+                              <td className="px-2 py-1.5 border-r border-slate-300">{r.mobile || ''}</td>
+                              <td className="px-2 py-1.5"></td>
+                            </tr>
+                          );
+                        })
+                      )}
+                    </>
+                  );
+                });
+              })()}
             </tbody>
             <tfoot>
               <tr className="border-t border-slate-400 print:border-black bg-white">
